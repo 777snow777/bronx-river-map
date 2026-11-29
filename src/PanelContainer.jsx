@@ -14,10 +14,8 @@ export default function PanelContainer({mapLayers}) {
     const [plantProfiles, setPlantProfiles] = useState(null)
     const [selectedPlant, setSelectedPlant] = useState(null)
     const [mapReady, setMapReady] = useState(false)
-    let orderedLayers = [...mapLayers].reverse()
     const selectedIdRef = useRef(null);
     const map = useRef(null);
-
     function showFeaturedSites(){
         leftStateRef.current = "data-layers"
         setLeftPanelState("data-layers")
@@ -70,7 +68,7 @@ export default function PanelContainer({mapLayers}) {
                 <div className="loader"></div> 
             </div>
         }
-            <MapComponent map={map} mapReady={mapReady} leftStateRef={leftStateRef} setMapReady={setMapReady} mapLayers={orderedLayers} setMap={setMapInstance} selectedIdRef={selectedIdRef} setSiteData={setSiteData} setRightPanelState={setRightPanelState}/>
+            <MapComponent map={map} mapReady={mapReady} leftStateRef={leftStateRef} setMapReady={setMapReady} mapLayers={mapLayers} setMap={setMapInstance} selectedIdRef={selectedIdRef} setSiteData={setSiteData} setRightPanelState={setRightPanelState}/>
         </div>
         
     ) 

@@ -33,3 +33,14 @@
   font-size: 0.9em;
 }
 
+.popup-desc{
+  font-size: 0.9em;
+}
+
+.maplibregl-popup maplibregl-popup-anchor-top{
+  max-width: 300px !important;
+}
+
+.popup-source{
+  font-weight: 500;
+}

@@ -3,22 +3,30 @@ import * as maplibregl  from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import './Map.css';
 import Papa from "papaparse";
+import { siteColors } from './WaterExplorer';
 import sites from "./sites.json"
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 maplibregl.setWorkerUrl(workerUrl);
 
 let lpiFn = "lpi_observations.csv"
 let rsaFn = "full_site_summaries.csv"
-let POPUP_LAYERS = ['nyc-parks-wetlands', 'nac-wetlands', 'sewer-system', 'practical-canopy'] 
+let POPUP_LAYERS = ['nyc-parks-wetlands', 'nac-wetlands', 'hydric-soils', 'practical-canopy', 'water-survey-sites', "historic-wetlands", "parks", "paved-marshland", "soil-potential", "ms4-locations", "cso-locations"] 
 
-export function renderLayer(layer, map){
-  let sourceId = layer.data.split(".")[0]+"-src"
-  if (!map.getSource(sourceId)) {
-    map.addSource(sourceId, {
-      'type': 'geojson',
-      'data': layer.data
-    });
-  }
+function loadSVG(map, isDynamic, id, url, size) {
+  return new Promise((resolve, reject) => {
+    const img = new Image(size, size);
+    img.onload = () => {
+      if (!map.hasImage(id)) {
+        map.addImage(id, img, { sdf: isDynamic });
+      }
+      resolve();
+    };
+    img.onerror = reject;
+    img.src = url;
+  });
+}
+
+function getColor(layer){
   let color = ""
   if (layer.symbology == "gradient"){
     color = [
@@ -32,14 +40,18 @@ export function renderLayer(layer, map){
     color = ['match', ['get', layer.classField]]
     Object.entries(layer.classifications).map(([key, value]) =>{
       color.push(key)
-      color.push(value)
+      color.push(value.color)
     })
     color.push("#999999")
   }else{
     color = layer.color
   }
+  return color
+}
+
+function getOpacity(layer){
   let opacity = ""
-  if (layer.opacity == "curve"){
+  if (layer.opacity == "curve"){ //standardized opacity curve
     opacity = [
       'interpolate',
       ['linear'],
@@ -51,15 +63,32 @@ export function renderLayer(layer, map){
       layer.classRange[1], 1
     ]
   }else{
-    opacity = parseFloat(layer.opacity)
+    opacity = layer.opacity
   }
+  return opacity
+}
 
+export function renderLayer(layer, map){
+  let sourceId = layer.data.split(".")[0]+"-src"
+  if (!map.getSource(sourceId)) {
+    map.addSource(sourceId, {
+      'type': 'geojson',
+      'data': layer.data
+    });
+  }
+  let color = getColor(layer)
+  let opacity = getOpacity(layer)
   let props = {
     [`${layer.type}-color`]: color,
     [`${layer.type}-opacity`]: opacity
   }
   if (layer.type == "line"){
     props["line-width"] = layer.width
+  }else if (layer.type == "circle"){
+    props["circle-radius"] = layer.radius
+    props["circle-stroke-width"] = layer.strokeWidth
+    props["circle-stroke-color"] = layer.strokeColor
+    props["circle-stroke-opacity"] = layer.strokeOpacity
   }
   map.addLayer({
     'id': layer.id,
@@ -72,7 +101,7 @@ export function renderLayer(layer, map){
     metadata: layer.metadata,
     "level": layer.level
   })
-  if (layer.metadata != null && layer.metadata.name != null){
+  if (POPUP_LAYERS.includes(layer.id)){
     map.on('mouseenter', layer.id, (e) => {
       map.getCanvas().style.cursor = 'default'; 
     })
@@ -200,23 +229,25 @@ export default function MapComponent({map, mapReady, setMapReady, mapLayers, set
     function initMap(){
       map.current = new maplibregl.Map({
         container: mapContainer.current,
-        style: "https://styles.maptoolkit.org/light.json",
+        style: "basemap.json",
         center: [lng, lat],
         zoom: zoom
       });
       map.current.addControl(new maplibregl.NavigationControl(), 'top-right');
-      map.current.on('load', () => {
+      map.current.on('load', async () => {
         if (setMap) setMap(map.current);
         let baseLayers = []
         let topLayers = []
         mapLayers.forEach((category)=>{
           let catBase = category.layers.filter((layer)=> (layer.level == "base"))
           let catTop = category.layers.filter((layer)=> (layer.level == "top"))
-          baseLayers = [...baseLayers, ...catBase];
-          topLayers = [...topLayers, ...catTop];
+          baseLayers = [...baseLayers, ...catBase.reverse()]
+          topLayers = [...topLayers, ...catTop.reverse()]
         }) 
-        baseLayers.forEach((layer)=> renderLayer(layer, map.current))
-        topLayers.forEach((layer)=> renderLayer(layer, map.current))
+        let ordered = [...baseLayers, ...topLayers]
+        console.log(ordered)
+        ordered.forEach((layer)=> renderLayer(layer, map.current))
+        // topLayers.forEach((layer)=> renderLayer(layer, map.current))
         map.current.addSource('rsa-sites-src', {
           type: 'geojson',
           data: 'rsa_sites_full.geojson'
@@ -332,10 +363,38 @@ export default function MapComponent({map, mapReady, setMapReady, mapLayers, set
               'visibility': "visible"
           }
           });
-          // map.current.on('click', 'lpi-sites', (e) => {
-          //   const properties = e.features[0].properties
-          //   getSiteData(properties)
-          // });
+          
+          map.current.addSource('water-survey-sites-src', {
+            type: 'geojson',
+            data: 'water_sites.geojson'
+          });
+          await loadSVG(map.current, true, 'site-icon', "map-marker.svg", 64);
+
+          map.current.addLayer({
+            'id': 'water-survey-sites',
+            'type': 'symbol',
+            'source': 'water-survey-sites-src',
+            paint: {
+                'icon-color':  [
+                    'match',
+                    ['get', 'Site Name'],
+                    ...Object.entries(siteColors).flat(),
+                    "#000000"
+                ]
+            },
+            layout: {
+              'icon-image': 'site-icon',
+              'icon-size': 0.4,
+              'visibility': 'none',
+              'icon-allow-overlap': true,
+              'icon-ignore-placement': true,
+            },
+            metadata: {
+                "name" : "Water Survey Site",
+                "identifier": "Site Name",
+                "fields": []
+            }
+        })
 
           map.current.on('click', (e)=>{
             let coord = e.lngLat
@@ -352,28 +411,32 @@ export default function MapComponent({map, mapReady, setMapReady, mapLayers, set
               if (features.length != 0){
                 let topFeature = features[0];
                 const metadata = topFeature.layer.metadata
-                const name = metadata.name
-                const val = topFeature.properties[metadata.identifierClass]
-                const description = `<div class="popup-title">${name}:</div><div class="popup-value">${val}</div>`;
-                new maplibregl.Popup({className: "custom-popup"})
+                let data = metadata.fields.map(field => `<div>${field}: ${topFeature.properties[field]}</div>`).join("");
+                const customPopup = topFeature.layer.id == "water-survey-sites" ?
+                  `
+                  <div class="custom-popup">
+                    <div style="font-weight: 600">${metadata.name}</div>
+                    <hr/>
+                    ${topFeature.properties[metadata.identifier]}
+                  </div>
+                `
+                :
+                `
+                    <div class="custom-popup">
+                      <h2>${metadata.layerName}</h2>
+                      ${data}
+                      <hr/>
+                      ${metadata.description ? `<div class="popup-desc">${metadata.description}</div>` : ""}
+                      <div class="popup-source">Source Data: <a href=${metadata.sourceURL}>${metadata.sourceName}</a></div>
+                      <div class="popup-desc">${metadata.sourceDesc}</div>
+                    </div>
+                `
+                // const description = `<div class="popup-title">${name}:</div><div class="popup-value">${val}</div>`;
+                new maplibregl.Popup()
                     .setLngLat(coord)
-                    .setHTML(description)
+                    .setHTML(customPopup)
                     .addTo(map.current)
               }
-              // else{
-              //   setRightPanelState("closed")
-              //   if (selectedIdRef.current !== null) {
-              //     map.current.setFeatureState(
-              //       { source: 'rsa-sites-src', id: selectedIdRef.current},
-              //       { selected: false }
-              //     );
-              //     map.current.setFeatureState(
-              //       { source: 'featured-sites-src', id: selectedIdRef.current},
-              //       { selected: false }
-              //     );
-              //   }
-              //   setSiteData(null)
-              // }
             }
           })
 

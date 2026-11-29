@@ -1,7 +1,8 @@
 import "./panelcontainer.css";
 import ToggleLayer from "./ToggleLayer";
+import ToggleDynamicLayer from "./ToggleDynamicLayer";
 import React, { useState, useEffect } from 'react';
-
+let dynamicTimeLayers = []
 export default function ToggleCategory({category, map, appliedLayers, setAppliedLayers}) {
     // const [layerVis, setLayerVis] = useState(null)
     const [catVis, setCatVis] = useState(true)
@@ -51,7 +52,10 @@ export default function ToggleCategory({category, map, appliedLayers, setApplied
                 </div>
             </div>
             {viewCat && category.layers.map((layer)=>{
-                return <ToggleLayer key={layer.id} map={map} layer={layer} appliedLayers={appliedLayers} setAppliedLayers={setAppliedLayers}/>
+                return layer.dynamicTime ?
+                    <ToggleDynamicLayer key={layer.id} map={map} layer={layer} appliedLayers={appliedLayers} setAppliedLayers={setAppliedLayers}/>
+                :
+                    <ToggleLayer key={layer.id} map={map} layer={layer} appliedLayers={appliedLayers} setAppliedLayers={setAppliedLayers}/>
             })}
         </div>
         

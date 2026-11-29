@@ -24,7 +24,11 @@ export default function DataLayers({map, mapLayers, appliedLayers, setAppliedLay
             <div className="applied-layers">
                 <h2 className="heading">Map Legend</h2>
                 {appliedLayers.map((layer, index)=>(
-                    renderLayerColor(layer)
+                    <div key={index}>
+                        <div className="legend-layer">{layer.metadata.layerName}</div>
+                        {renderLayerColor(map, layer)}
+                    </div>
+                    
                 ))
 
                 }

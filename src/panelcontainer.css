@@ -99,7 +99,7 @@ a{
     z-index: 100;
 }
 
-.left-panel::-webkit-scrollbar {
+.left-body::-webkit-scrollbar, .right-body::-webkit-scrollbar, .all-layers::-webkit-scrollbar, .applied-layers::-webkit-scrollbar {
     display: none;
   }
 
@@ -317,6 +317,7 @@ input[type=radio] {
 }
 
 .plant-name-heading{
+    line-height: 1em;
     position: absolute;
     left: 0;
     width: 70%;
@@ -324,6 +325,7 @@ input[type=radio] {
     height: 100%;
     display: flex;
     flex-direction: column;
+    align-items: center;
     justify-content: center;
     top: 0;
 }
@@ -528,36 +530,17 @@ label{
 .top-header{
     grid-row: 1;
     width: 100%;
-    background-color: var(--map-background);
     color: #06025c;
     box-sizing: border-box;
-    padding: 0;
+    padding: 2%;
     margin: 0;
-    border-bottom: 3px solid black;
+    background-color: #bfd6e18e;
+    border-bottom: 1px solid black;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
+    justify-content: space-around;
 }
-
-.top-header div{
-    width: 100%;
-    box-sizing: border-box;
-    text-align: center;
-}
-
-.left-panel .top-header div{
-    line-height: 2em;
-    height: 50%;
-}
-
-.right-panel .top-header div{
-    height: 33%;
-    line-height: 1em;
-    font-size: 1em;
-    padding: 1% 0;
-}
-
 
 .right-body, .left-body{
     overflow-y: auto;
@@ -568,8 +551,9 @@ label{
 }
 
 .idle-tab:hover{
+    background-color: #b2c2c7;
     text-decoration: underline;
-    font-weight: 700;
+
 }
 
 .selected-tab:hover{
@@ -581,16 +565,26 @@ label{
 }
 
 .selected-tab{
-    border: 1px solid orange;
     z-index: 100;
     font-weight: 800;
     background-color: #587880c4;
-    color: rgb(243, 223, 186);
+    color: rgb(255, 242, 217);
+}
+
+.selected-tab, .idle-tab{
+    line-height: 1.35rem;
+    border: 1px solid orange;
+    border-radius: 5px;
+    padding: 1% 2%;
+    box-sizing: border-box;
+    text-align: center;
 }
 
 .idle-tab{
     box-sizing: border-box;
     font-weight: 200;
+    background-color: white;
+    margin: 1% 0;
 }
 
 .content{
@@ -621,13 +615,14 @@ label{
 }
 
 .plant-name-heading .scientific{
-    font-size: 0.75em;
+    padding: 0 !important;
+    font-size: 0.75rem;
     color: var(--map-featured-site) !important;
 }
 
 .plant-name-heading .common{
     padding: 0;
-    font-size: 0.8em;
+    font-size: 1em;
     margin: 0;
     color: var(--map-color) !important;
 }
@@ -692,6 +687,8 @@ label{
 }
 .data-layers{
     padding-top: 3%;
+    width: 100%;
+    box-sizing: border-box;
     height: 100%;
     background-color: var(--map-accent-transp);
 }
@@ -708,10 +705,13 @@ label{
 .applied-layers{
     bottom: 0;
     position: sticky;
+    width: 100%;
+    margin: 0;
     background-color: #bfd6e18e; ;
     height: 40%;
+    box-sizing: border-box;
     overflow-y: scroll;
-    border: 2px solid black;
+    border: 1px solid black;
 }
 
 .canopy-list-container{
@@ -956,22 +956,37 @@ label{
     font-size: 1.2em;
 }
 
-.layer-class, .layer-single{
+.layer-class, .layer-single, .layer-gradient{
     display: flex;
     width: 100%;
     align-items: center;
     font-size: 0.7rem;
     line-height: 1;
-    margin: 0% 8% 1% 0;
     padding: 0.5%;
     box-sizing: border-box;
+}
+
+.layer-class:hover, .layer-single:hover{
+    border: 1px solid #e6e600;
+    background-color: #fafab472;
+    cursor: pointer;
 }
 
 .explorer-inner .layer-single{
     text-align: left;
 }
 
-.applied-layers .layer-class, .applied-layers .layer-single{
+.layer-open, .layer-body{
+    padding: 0 2%;
+}
+
+.layer-open{
+    border-width: 0 0.5px 0.5px 0.5px;
+    border-style: dashed;
+    border-color: #aed8ae;
+}
+
+.applied-layers .layer-class, .applied-layers .layer-single, .applied-layers .layer-gradient{
     padding: 1% 2%;
 }
 /* 
@@ -983,8 +998,10 @@ label{
 
 .layer-name{
     margin-left: 6px;
-    font-size: 0.8em;
-    line-height: 14px;
+    font-size: 0.9em;
+    line-height: 1em;
+    border-bottom: 1px dotted rgb(131, 168, 131);
+    width: 100%;
 }
 
 .css-xsebbt-MuiPieArc-root {
@@ -1031,10 +1048,11 @@ label{
     border-radius: 50%;
 }
 
-.data-vis{
+.data-vis, .time-ctrl{
     padding: 2% 0;
     display: flex;
     flex-wrap: wrap;
+    margin-bottom: 2%;
 }
 
 .open-category{
@@ -1046,14 +1064,13 @@ label{
 }
 
 .category-heading{
-    padding: 2% 2% 0;
+    padding: 1%;
     box-sizing: border-box;
     border-radius: 10px 10px 0 0;
     background-color: #00880062;
     border: 1px solid green;
     font-size: 1em;
     color: var(--map-accent-xtra-dark);
-    padding: 2%;
     font-weight: 400;
     display: flex;
     flex-wrap: nowrap;
@@ -1159,6 +1176,7 @@ label{
 
 .plant-ctrl:hover, .selected-plant-ctrl:hover{
     cursor: pointer;
+    border: 1.5px solid black;
     color: var(--map-color-bright);
     background-color: var(--map-accent-color);
 }
@@ -1184,6 +1202,11 @@ label{
     box-sizing: border-box;
     justify-content: start;
     align-items: center;
+}
+
+.custom-popup{
+    color: black;
+    text-align: left;
 }
 
 .custom-checkbox input[type="checkbox"] {
@@ -1213,8 +1236,9 @@ label{
     height: 20px;
     display: flex;
     justify-content: start;
-    margin-bottom: 1px;
+    margin-bottom: 5px;
     align-items: center;
+    box-sizing: border-box;
 }
 
 .custom-checkbox .control__indicator {
@@ -1387,4 +1411,137 @@ label{
 .groundcover-perc{
     width: 25%;
     font-size: 0.7em;
+}
+
+.time-ctrl{
+    width: 100%;
+    padding: 1% 3%;
+    margin-bottom: 3%;
+    box-sizing: border-box;
+}
+
+#time-slider{
+    width: 100%;
+}
+
+.selected-date{
+    padding: 0 1%;
+    width: 70%;
+    text-align: right;
+}
+
+.date-input{
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 0.25px solid;
+    margin: 1% 0;
+    width: 100%;
+}
+
+.sites{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1% 3%;
+    line-height: 1.2em;
+    background-color: var(--map-background);
+    border-style: dashed;
+    border-width: 0 0.5px 0.5px;
+    border-color: var(--map-accent-color);
+}
+
+.water-category{
+    border: 1px solid var(--map-accent-color);
+    margin: 3% 2%;
+    padding: 2%;
+    font-size: 1em;
+    text-align: left;
+}
+
+.select-site{
+    display: flex;
+    font-size: 0.7em;
+    width: 100%;
+}
+
+.chart-water{
+    box-sizing: border-box;
+    border: 1px solid var(--map-accent-color);
+    margin-bottom: 3%;
+    padding: 0%;
+    border-radius: 0 0 10px 10px;
+    text-align: center;
+    background-color: white;
+}
+
+.water-ctrls{
+    width: 100%;
+    background-color: var(--map-accent-transp);
+    padding: 3% 2%;
+    box-sizing: border-box;
+    color: var(--map-color);
+    border: 2px solid var(--map-accent-color);
+}
+
+.select-timeline{
+    width: 40%;
+    font-size: 0.75em;
+    width: 100%;
+    background: #f2f6f6;
+    color: var(--map-accent-xtra-dark);
+    border: none;
+    padding: 1% 0;
+    font-weight: 800;
+    border: 1px solid var(--map-accent-color);
+}
+
+.water-ctrls .filter-heading{
+    font-size: 0.8em;
+    font-weight: 400;
+    line-height: 1em;
+
+}
+.water-sites-list{
+    display: flex;
+    justify-content: start;
+    padding-right: 2%;
+    align-items: baseline;
+    margin-top: 2%;
+}
+
+.toggle-site-list:hover{
+    font-weight: 800;
+    cursor: pointer;
+}
+.toggle-site-list{
+    color: var(--map-color-bright);
+    font-size: 1.35rem; 
+    padding: 0 1%;
+    line-height: 1em;
+
+}
+
+.water-sites-list{
+    border-bottom: 0.5px dashed var(--map-color);
+    margin-bottom: 1%;
+}
+
+.legend-layer{
+    text-align: left;
+    padding: 0 2%;
+    border-bottom: 0.75px solid white;
+    font-size: 0.8em;
+    margin-top: 3%;
+}
+
+.layer-description{
+    font-size: 0.8em;
+    line-height: 1em;
+    margin-bottom: 1%;
+}
+
+.custom-popup h2{
+    color: black;
+    font-size: 1.4em;
 }

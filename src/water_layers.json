@@ -1,0 +1,76 @@
+[
+        { 
+            "id": "enterococcus", 
+            "label": "Project Water DROP (2014 - 2026)",
+            "data": "enterococcus_dates.geojson",
+            "symbolName":  "Fecal Bacteria (MPN/100 mL)",
+            "classField": "enterococcus",
+            "min": 0,
+            "max": 24196,
+            "locations": ["Muskrat Cove Outfall",  "McLean & Wakefield Aves", "Shoelace Park", "Burk Ave Bridge", "Mitsubishi Riverwalk", "River Park at 182nd St", "Starlight Park", "Concrete Plant Park", "Hunts Point Riverside Park", "Soundview Park - HP009 Outfall", "Soundview Park - Mouth of River" ],
+            "years": ["2014", "2015","2016","2017","2018", "2019", "2020", "2021","2022","2023", "2024", "2025"],
+            "description": "Project Water DROP (Detecting River Outfalls and Pollutants) is a citizen science initiative led by the Bronx River Alliance, measuring Enterococcus bacteria levels in the Bronx River. Enterococcus indicates the presence of raw sewage and is used to measure the health of the river."
+        },
+        { 
+            "id": "water-salinity",
+            "label": "Water Salinity (2019, 2021, 2022)",
+            "symbolName":  "Salinity (ppt)",
+            "data": "water_survey.geojson",
+            "dynamicTime": true,
+            "min": 12,
+            "max": 26.33,
+            "classField": "salinity",
+            "locations": ["East River", "Estuary", "Garrison Park", "Hunts Point", "Soundview Park", "Soundview Park South"],
+            "years": ["2019", "2021","2022"],
+            "descripltion": "Increasing salinity from road salts and sewage lowers biodiversity by creating an ecosystem where only pollution-tolerant species can thrive."
+
+        },
+        { 
+            "id": "water-do2", 
+            "label": "Dissolved Oxygen (2019, 2021, 2022)",
+            "data": "water_survey.geojson",
+            "symbolName":  "Dissolved Oxygen (mg/L)",
+            "classField": "do2",
+            "min": 0.29,
+            "max": 9,
+            "color": "#0b55bb",
+            "opacity": 0,
+            "locations": ["East River", "Estuary", "Garrison Park", "Hunts Point", "Soundview Park", "Soundview Park South"],
+            "years": ["2019", "2021","2022"],
+            "metadata": {
+                "sourceURL": "",
+                "sourceDesc": ""
+            }
+        },
+        { 
+            "id": "water-temp", 
+            "label": "Water Temperature (2019, 2021, 2022)",
+            "data": "water_survey.geojson",
+            "symbolName":  "Water Temperature (C)",
+            "classField": "temp",
+            "min": 13,
+            "max": 24,
+            "locations": ["East River", "Estuary", "Garrison Park", "Hunts Point", "Soundview Park", "Soundview Park South"],
+            "years": ["2019", "2021","2022"],
+            "metadata": {
+                "sourceURL": "",
+                "sourceDesc": ""
+            }
+        },
+        { 
+            "id": "water-turbidity", 
+            "label": "Water Turbidity (2019, 2021, 2022)",
+            "data": "water_survey.geojson",
+            "symbolName":  "Water Turbidity (NTU)",
+            "classField": "turbidity",
+            "min": -18420,
+            "max": 7834,
+            "locations": ["East River", "Estuary", "Garrison Park", "Hunts Point", "Soundview Park", "Soundview Park South"],
+            "years": ["2019", "2021","2022"],
+            "metadata": {
+                "sourceURL": "",
+                "sourceDesc": ""
+            }
+        }
+
+]

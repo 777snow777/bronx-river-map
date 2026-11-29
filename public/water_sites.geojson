@@ -1,0 +1,24 @@
+{
+"type": "FeatureCollection",
+"name": "survey_sites",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "Site Name": "River Park at 182nd St", "Lat.": 40.8435, "Long.": -73.8765 }, "geometry": { "type": "Point", "coordinates": [ -73.8765, 40.8435 ] } },
+{ "type": "Feature", "properties": { "Site Name": "Burk Ave Bridge", "Lat.": 40.8717, "Long.": -73.8728 }, "geometry": { "type": "Point", "coordinates": [ -73.8728, 40.8717 ] } },
+{ "type": "Feature", "properties": { "Site Name": "Concrete Plant Park", "Lat.": 40.8251, "Long.": -73.885 }, "geometry": { "type": "Point", "coordinates": [ -73.885, 40.8251 ] } },
+{ "type": "Feature", "properties": { "Site Name": "Hunts Point Riverside Park", "Lat.": 40.818, "Long.": -73.8813 }, "geometry": { "type": "Point", "coordinates": [ -73.8813, 40.818 ] } },
+{ "type": "Feature", "properties": { "Site Name": "Mitsubishi Riverwalk", "Lat.": 40.8548, "Long.": -73.8764 }, "geometry": { "type": "Point", "coordinates": [ -73.8764, 40.8548 ] } },
+{ "type": "Feature", "properties": { "Site Name": "Shoelace Park", "Lat.": 40.8845, "Long.": -73.8673 }, "geometry": { "type": "Point", "coordinates": [ -73.8673, 40.8845 ] } },
+{ "type": "Feature", "properties": { "Site Name": "Soundview Park - HP009 Outfall", "Lat.": 40.8144, "Long.": -73.8708 }, "geometry": { "type": "Point", "coordinates": [ -73.8708, 40.8144 ] } },
+{ "type": "Feature", "properties": { "Site Name": "Soundview Park - Mouth of River", "Lat.": 40.8097, "Long.": -73.8682 }, "geometry": { "type": "Point", "coordinates": [ -73.8682, 40.8097 ] } },
+{ "type": "Feature", "properties": { "Site Name": "Starlight Park", "Lat.": 40.8323, "Long.": -73.883 }, "geometry": { "type": "Point", "coordinates": [ -73.883, 40.8323 ] } },
+{ "type": "Feature", "properties": { "Site Name": "McLean & Wakefield Aves", "Lat.": 40.901, "Long.": -73.8602 }, "geometry": { "type": "Point", "coordinates": [ -73.8602, 40.901 ] } },
+{ "type": "Feature", "properties": { "Site Name": "Muskrat Cove Outfall", "Lat.": 40.9012, "Long.": -73.86 }, "geometry": { "type": "Point", "coordinates": [ -73.86, 40.9012 ] } },
+{ "type": "Feature", "properties": { "Site Name": "Soundview Park South", "Lat.": 40.81079, "Long.": -73.86939 }, "geometry": { "type": "Point", "coordinates": [ -73.86939, 40.81079 ] } },
+{ "type": "Feature", "properties": { "Site Name": "Garrison Park", "Lat.": 40.82226, "Long.": -73.88403 }, "geometry": { "type": "Point", "coordinates": [ -73.88403, 40.82226 ] } },
+{ "type": "Feature", "properties": { "Site Name": "Hunts Point", "Lat.": 40.81694, "Long.": -73.87916 }, "geometry": { "type": "Point", "coordinates": [ -73.87916, 40.81694 ] } },
+{ "type": "Feature", "properties": { "Site Name": "Soundview Park", "Lat.": 40.81489, "Long.": -73.87346 }, "geometry": { "type": "Point", "coordinates": [ -73.87346, 40.81489 ] } },
+{ "type": "Feature", "properties": { "Site Name": "Estuary", "Lat.": 40.80661, "Long.": -73.86751 }, "geometry": { "type": "Point", "coordinates": [ -73.86751, 40.80661 ] } },
+{ "type": "Feature", "properties": { "Site Name": "East River", "Lat.": 40.80257, "Long.": -73.86299 }, "geometry": { "type": "Point", "coordinates": [ -73.86299, 40.80257 ] } }
+]
+}

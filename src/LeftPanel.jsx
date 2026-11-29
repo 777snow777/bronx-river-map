@@ -2,6 +2,7 @@ import React, {useState, useEffect } from 'react';
 import "./panelcontainer.css";
 import RsaExplorer from './RSAExplorer';
 import DataLayers from "./DataLayers";
+import WaterExplorer from './WaterExplorer';
 import FeaturedSites from './FeaturedSites';
 export default function LeftPanel({leftPanelState, setLeftPanelState, leftStateRef, map, plantProfiles, mapLayers, setRightPanelState, rightPanelState, setSiteData}) {
     const [appliedLayers, setAppliedLayers] = useState([])
@@ -13,6 +14,8 @@ export default function LeftPanel({leftPanelState, setLeftPanelState, leftStateR
                 return (<DataLayers map={map} mapLayers={mapLayers} appliedLayers={appliedLayers} setAppliedLayers={setAppliedLayers} setRightPanelState={setRightPanelState}/>)
             case "featured-sites":
                 return (<FeaturedSites map={map} setSiteData={setSiteData} setRightPanelState={setRightPanelState}/>)
+            case "water":
+                return (<WaterExplorer map={map}/>)
             default:
                 return (<DataLayers map={map} mapLayers={mapLayers}/>)
         }
@@ -35,7 +38,8 @@ export default function LeftPanel({leftPanelState, setLeftPanelState, leftStateR
         <div className='left-panel'>   
             <div className='top-header'>
                 <div className={leftPanelState=="data-layers" ? "selected-tab" : "idle-tab"} onClick={(e)=>changeLeftState(e, "data-layers")}>Map layers</div>
-                <div className={leftPanelState=="vegetation" ? "selected-tab" : "idle-tab"} onClick={(e)=>changeLeftState(e, "vegetation")}>Ecosystem survey tools</div>
+                <div className={leftPanelState=="vegetation" ? "selected-tab" : "idle-tab"} onClick={(e)=>changeLeftState(e, "vegetation")}>Ecosystem Explorer</div>
+                <div className={leftPanelState=="water" ? "selected-tab" : "idle-tab"} onClick={(e)=>changeLeftState(e, "water")}>Water Explorer</div>
             </div>
             <div className="left-body">
                 {selectPanelView(leftPanelState)}

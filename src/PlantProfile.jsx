@@ -27,8 +27,8 @@ export default function PlantProfile({map, selectedPlant, prevState, setRightPan
             <div className ="profile-top-heading">
                 <button className="back-btn" onClick={exitProfile}>&lt;</button>
                 <div className="plant-name-heading">
-                    <h2 className="common">{selectedPlant.Common}</h2>
-                    <h2 className="scientific">{selectedPlant.Scientific}</h2>
+                    <div className="common">{selectedPlant.Common}</div>
+                    <div className="scientific">{selectedPlant.Scientific}</div>
                 </div>
             </div>
             <div className="profile-content">
