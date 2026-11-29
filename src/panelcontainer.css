@@ -99,7 +99,7 @@ a{
     z-index: 100;
 }
 
-.left-body::-webkit-scrollbar, .right-body::-webkit-scrollbar, .all-layers::-webkit-scrollbar, .applied-layers::-webkit-scrollbar {
+.left-body::-webkit-scrollbar, .all-layers::-webkit-scrollbar, .applied-layers::-webkit-scrollbar {
     display: none;
   }
 
@@ -191,6 +191,7 @@ input[type=radio] {
 }
 
 .plant-profile{
+    position: relative;
     background-color: var(--map-background);
 }
 
@@ -302,7 +303,7 @@ input[type=radio] {
     border: 1px solid black;
     position: absolute;
     left: 0;
-    top: 0;
+    top: 25%;
     background-color: white;
     color: var(--map-color-bright);
     font-weight: 400;

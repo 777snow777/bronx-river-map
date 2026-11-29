@@ -23,7 +23,7 @@ export default function PlantProfile({map, selectedPlant, prevState, setRightPan
         setRightPanelState(prevState)
     }
     return(
-        <div className= "right-panel plant-profile">
+        <div className= "plant-profile">
             <div className ="profile-top-heading">
                 <button className="back-btn" onClick={exitProfile}>&lt;</button>
                 <div className="plant-name-heading">
