@@ -16,6 +16,7 @@ export default function DataLayers({map, mapLayers, appliedLayers, setAppliedLay
     }, []) 
     return (
         <div className="data-layers">
+            <div className="top-note">Layers with <span className="asterisk">*</span> are clickable on the map!</div>
             <div className="all-layers left-container">
                 {mapLayers.map((category, index) => (
                     <ToggleCategory key={index} category={category} map={map} appliedLayers={appliedLayers} setAppliedLayers={setAppliedLayers}/>

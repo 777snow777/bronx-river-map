@@ -44,3 +44,59 @@
 .popup-source{
   font-weight: 500;
 }
+
+.custom-popup h2{
+  color: black;
+  font-size: 1.4em;
+}
+
+.maplibregl-ctrl-top-left {
+  position: fixed;
+  top: 0;
+  left: 26%;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+
+.maplibregl-ctrl-group button{
+  color: black;
+  font-weight: 100;
+  height: fit-content;
+  padding: 5px 10px;
+  box-sizing: border-box;
+  font-weight: 600;
+}
+
+.basemaps-list{
+  width: fit-content;
+  width: 100%;
+  margin-block-start: 0;
+  padding-inline-start: 0;
+  margin-block-end: 0;
+}
+
+.basemaps-list li{
+  list-style: none;
+}
+.basemaps-list .selected-basemap-btn, .basemaps-list .basemap-btn{
+  text-align: center;
+  width: 96%;
+  padding: 3% 1%;
+  border: 0.25px solid rgb(128, 161, 128);
+  margin: 2%;
+}
+
+.maplibregl-ctrl-group button {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.basemaps-list .selected-basemap-btn{
+  background-color: rgb(189, 230, 189);
+}
+
+.basemaps-dropdown{
+  width: fit-content;
+}
+

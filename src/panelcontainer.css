@@ -118,6 +118,9 @@ a{
     font-size: 0.8em;
     width: 100%;
     background-color: white;
+    padding-top: 5%;
+    padding-bottom: 5%;
+
 }
 .section-heading, .chart-heading{
     margin-block-end: 0;
@@ -957,7 +960,7 @@ label{
     font-size: 1.2em;
 }
 
-.layer-class, .layer-single, .layer-gradient{
+.layer-class, .layer-single{
     display: flex;
     width: 100%;
     align-items: center;
@@ -965,6 +968,24 @@ label{
     line-height: 1;
     padding: 0.5%;
     box-sizing: border-box;
+}
+
+.layer-gradient{
+    display: flex;
+    width: 100%;
+    align-items: start;
+    font-size: 0.7rem;
+    line-height: 1;
+    padding: 0.5%;
+    box-sizing: border-box;
+}
+
+.gradient-scale{
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: space-between;
+    margin-right: 5%;
 }
 
 .layer-class:hover, .layer-single:hover{
@@ -1004,6 +1025,25 @@ label{
     border-bottom: 1px dotted rgb(131, 168, 131);
     width: 100%;
 }
+.toggle-info{
+    background: transparent;
+    border: 0.5px solid;
+    height: 20px;
+    width: 20px;
+    color: black;
+    border-radius: 50%;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    transition: background-color 0.2s ease;
+}
+
+.toggle-info:hover{
+    cursor: pointer;
+    background-color: rgba(0,0,0, 0.15)
+}
 
 .css-xsebbt-MuiPieArc-root {
     stroke: black !important;
@@ -1034,11 +1074,10 @@ label{
 .line-color{
     height: 2px;
     width: 35px;
-    margin-top: 8px;
 }
 
 .gradient-color{
-    height: 25px;
+    height: 45px;
     width: 25px;
     border: 0.5px solid rgb(0, 0, 0);
 }
@@ -1049,12 +1088,13 @@ label{
     border-radius: 50%;
 }
 
-.data-vis, .time-ctrl{
-    padding: 2% 0;
+.data-vis{
     display: flex;
     flex-wrap: wrap;
     margin-bottom: 2%;
+    padding: 2% 14px;
 }
+
 
 .open-category{
     height: 100%;
@@ -1238,8 +1278,10 @@ label{
     display: flex;
     justify-content: start;
     margin-bottom: 5px;
-    align-items: center;
+    align-items: baseline;
     box-sizing: border-box;
+    padding: 0 1%;
+
 }
 
 .custom-checkbox .control__indicator {
@@ -1256,12 +1298,12 @@ label{
 
 .data-layer .custom-checkbox, .toggle-layers .custom-checkbox{
     width: 14px;
+    height: 14px;
 }
 
 .data-layer .control__indicator, .toggle-layers .control__indicator{
     height: 14px;
     width: 14px;
-    margin: 3px 0;
     background-color: var(--map-background);
 }
 
@@ -1536,13 +1578,34 @@ label{
     margin-top: 3%;
 }
 
-.layer-description{
+.layer-info{
     font-size: 0.8em;
-    line-height: 1em;
+    margin-bottom: 1%;
+    padding: 0 14px;
+    line-height: 1.1em;
+
+}
+
+.layer-description{
+    margin-bottom: 3%;
+}
+
+.layer-source{
+    font-weight: 600;
     margin-bottom: 1%;
 }
 
-.custom-popup h2{
-    color: black;
-    font-size: 1.4em;
+.layer-source-desc{
+    color: rgb(86, 85, 85);
 }
+
+.top-note{
+    padding-bottom: 1.5%;
+}
+
+.asterisk{
+    color: rgb(200, 2, 2);
+    font-weight: 500;
+    font-size: 1.14em;
+}
+

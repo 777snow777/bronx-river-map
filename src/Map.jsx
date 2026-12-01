@@ -3,15 +3,46 @@ import * as maplibregl  from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import './Map.css';
 import Papa from "papaparse";
+import BasemapDropdown from './BasemapDropdown';
 import { siteColors } from './WaterExplorer';
 import sites from "./sites.json"
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
-maplibregl.setWorkerUrl(workerUrl);
+import 'maplibre-gl/dist/maplibre-gl.css';
 
+maplibregl.setWorkerUrl(workerUrl);
+let MAP_KEY = "DrPBTalyPfijs88s2rGB"
+let BASEMAPS = [
+  {label: 'Light', value: 'basemap.json'},
+  {label: 'Dark', value: 'https://tiles.openfreemap.org/styles/dark'},
+    {
+    label: 'Satellite',
+    value: {
+      version: 8,
+      sources: {
+        'eox-satellite': {
+          type: 'raster',
+          tiles: [
+            'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2025_3857/default/g/{z}/{y}/{x}.jpg'
+          ],
+          tileSize: 256,
+          attribution: '&copy; EOX IT Services GmbH (Contains modified Copernicus Sentinel data)'
+        }
+      },
+      layers: [
+        {
+          id: 'eox-satellite-layer',
+          type: 'raster',
+          source: 'eox-satellite',
+          minzoom: 0,
+          maxzoom: 15
+        }
+      ]
+    }
+  }
+]
 let lpiFn = "lpi_observations.csv"
 let rsaFn = "full_site_summaries.csv"
-let POPUP_LAYERS = ['nyc-parks-wetlands', 'nac-wetlands', 'hydric-soils', 'practical-canopy', 'water-survey-sites', "historic-wetlands", "parks", "paved-marshland", "soil-potential", "ms4-locations", "cso-locations"] 
-
+let POPUP_LAYERS = ['nyc-parks-wetlands', 'nac-wetlands', 'hydric-soils', 'practical-canopy', 'water-survey-sites', "1781-wetlands", "parks", "paved-marshland", "soil-potential", "ms4-locations", "cso-locations"] 
 function loadSVG(map, isDynamic, id, url, size) {
   return new Promise((resolve, reject) => {
     const img = new Image(size, size);
@@ -111,9 +142,13 @@ export function renderLayer(layer, map){
   }
 }
 
-
-export default function MapComponent({map, mapReady, setMapReady, mapLayers, setMap, setRightPanelState, leftStateRef, setSiteData, selectedIdRef}) {
-    const mapContainer = useRef(null);
+export default function MapComponent({map, mapReady, setMapReady, mapLayers, setMap, setRightPanelState, setSiteData, selectedIdRef}) {
+  const baseIdsRef = useRef({
+    sources: new Set(),
+    layers: new Set(),
+  });
+ 
+  const mapContainer = useRef(null);
     const hoveredIdRef = useRef(null);
     // const [isMapLoading, setIsMapLoading] = useState(false); 
     const lng = -73.8603;
@@ -236,18 +271,22 @@ export default function MapComponent({map, mapReady, setMapReady, mapLayers, set
       map.current.addControl(new maplibregl.NavigationControl(), 'top-right');
       map.current.on('load', async () => {
         if (setMap) setMap(map.current);
+        const initialStyle = map.current.getStyle();
+        baseIdsRef.current = {
+          sources: new Set(Object.keys(initialStyle.sources)),
+          layers: new Set(initialStyle.layers.map((layer) => layer.id)),
+        };
+
         let baseLayers = []
         let topLayers = []
         mapLayers.forEach((category)=>{
-          let catBase = category.layers.filter((layer)=> (layer.level == "base"))
-          let catTop = category.layers.filter((layer)=> (layer.level == "top"))
+          let catBase = category.layers.filter((layer)=> (layer.level == "lower"))
+          let catTop = category.layers.filter((layer)=> (layer.level == "upper"))
           baseLayers = [...baseLayers, ...catBase.reverse()]
           topLayers = [...topLayers, ...catTop.reverse()]
         }) 
         let ordered = [...baseLayers, ...topLayers]
-        console.log(ordered)
         ordered.forEach((layer)=> renderLayer(layer, map.current))
-        // topLayers.forEach((layer)=> renderLayer(layer, map.current))
         map.current.addSource('rsa-sites-src', {
           type: 'geojson',
           data: 'rsa_sites_full.geojson'
@@ -458,6 +497,41 @@ export default function MapComponent({map, mapReady, setMapReady, mapLayers, set
           map.current.on('idle', handleIdle);
       })
     }
+    const selectBasemap = (newStyleUrl) => {
+      if (!map) return;
+  
+      map.current.setStyle(newStyleUrl, {
+        transformStyle: (previousStyle, nextStyle) => {
+          const { sources: prevBaseSources, layers: prevBaseLayers } = baseIdsRef.current;
+          const customSources = {};
+          for (const [id, source] of Object.entries(previousStyle.sources)) {
+            if (!prevBaseSources.has(id)) {
+              customSources[id] = source;
+            }
+          }
+          const customLayers = previousStyle.layers.filter(
+            (layer) => !prevBaseLayers.has(layer.id)
+          );
+          baseIdsRef.current = {
+            sources: new Set(Object.keys(nextStyle.sources)),
+            layers: new Set(nextStyle.layers.map((layer) => layer.id)),
+          };
+  
+          return {
+            ...nextStyle,
+            sources: { ...nextStyle.sources, ...customSources },
+            layers: [...nextStyle.layers, ...customLayers],
+          };
+        },
+      });
+    };
+  
+    useEffect(()=>{
+      return () => {
+        map.current.remove();
+        setMap(null)
+      };
+    }, [])
 
     useEffect(() => {
       if (!map.current){
@@ -469,6 +543,7 @@ export default function MapComponent({map, mapReady, setMapReady, mapLayers, set
     return (
       <div className="map-wrap" id="map-body">
         <div ref={mapContainer} className="map" style={{pointerEvents: 'auto', position: 'relative', zIndex: 1}} />
+        <BasemapDropdown items={BASEMAPS} map={map.current} onSelect={selectBasemap}/>
       </div>
     );
   }

@@ -3,6 +3,32 @@
         "category": "Watershed Overview",
         "layers": [
             { 
+                "id": "boundary", 
+                "data": "watershed_split.geojson",
+                "opacity": 0.85,
+                "classField": "Subregion",
+                "type": "line",
+                "width": 1.5,
+                "symbology": "multi", 
+                "classifications": {
+                    "Brackish": {
+                        "color": "#a49cff"                    
+                    },
+                    "Freshwater": {
+                        "color": "#e38664"
+                    }
+                },
+                "visibility": "visible",
+                "level": "lower",
+                "metadata": {
+                    "layerName": "Bronx River Watershed",
+                    "sourceName": "",
+                    "sourceURL": "",
+                    "sourceDesc": "" ,
+                    "fields": ["Subregion"]
+                }
+            },
+            { 
                 "id": "bodies-of-water", 
                 "data": "waterbodies.geojson",
                 "opacity": 1,
@@ -17,28 +43,39 @@
                     }
                 },
                 "visibility": "visible",
-                "level": "base",
+                "level": "lower",
                 "metadata": {
                     "layerName": "Bodies of water",
-                    "sourceName": "NYC Planimetric Database: Hydrography",
-                    "sourceURL": "https://data.cityofnewyork.us/Environment/NYC-Planimetric-Database-Hydrography/pjs3-c3z5/about_data",
+                    "sourceName": "NYC Planimetric Datalower: Hydrography",
+                    "sourceURL": "https://data.cityofnewyork.us/Environment/NYC-Planimetric-Datalower-Hydrography/pjs3-c3z5/about_data",
                     "sourceDesc": "Locations of hydrography features in NYC maintained by the NYC Office of Technology and Innovation." ,
                     "fields": ["name"]
                 }
             },
             { 
-                "id": "boundary", 
-                "data": "boundary.geojson",
-                "symbology": "single", 
-                "type": "line",
-                "width": 1,
-                "opacity": 1,
-                "visibility": "visible",
-                "level": "base",
-                "symbolName": "Watershed Boundary",
-                "color": "#ff6c3b",
+                "id": "impervious", 
+                "data": "impervious_buffer.geojson",
+                "symbology": "multi", 
+                "classField": "Cover",
+                "classifications": {
+                    "Impervious surface": {
+                        "color": "#4c1b69" 
+                    },
+                    "Non-impervious surface": {
+                        "color": "#99886b" 
+                    }
+                },
+                "type": "fill",
+                "opacity": 0.95,
+                "visibility": "none",
+                "level": "lower",
+                "symbolName": "Impervious surface",
+                "color": "#4c1b69",
                 "metadata": {
-                    "layerName": "Bronx River Watershed"
+                    "layerName":  "Impervious Cover (100ft of river edge)",
+                    "sourceURL": "https://data.cityofnewyork.us/City-Government/DEP-s-Citywide-Parcel-lowerd-Impervious-Area-GIS-St/uex9-rfq8/about_data",
+                    "sourceDesc": "This data layer was produced by using satellite imagery to verify 2020 land cover data produced by the Department of Environmental Protection.",
+                    "sourceName": "DEP's Citywide Parcel-lowerd Impervious Area GIS Study"
                 }
             },
             { 
@@ -48,7 +85,7 @@
                 "type": "fill",
                 "opacity": 0.95,
                 "visibility": "none",
-                "level": "base",
+                "level": "lower",
                 "symbolName": "Park",
                 "color": "#547d48",
                 "metadata": {
@@ -60,19 +97,55 @@
                 }
             },
             {
-                "id": "topo", 
+                "id": "nybg", 
+                "data": "nybg.geojson",
+                "type": "line",
+                "symbology": "single", 
+                "symbolName": "NYBG boundary",
+                "color": "#c4b102",
+                "opacity": 1,
+                "width": 1,
+                "visibility": "none",
+                "level": "upper",
+                "metadata": {
+                    "layerName": "New York Botanical Garden",
+                    "sourceURL": "",
+                    "sourceName": "",
+                    "sourceDesc": ""
+                }
+            },
+            {
+                "id": "bx-zoo", 
+                "data": "zoo.geojson",
+                "type": "line",
+                "symbology": "single", 
+                "symbolName": "Bronx Zoo boundary",
+                "color": "#8f4aff",
+                "opacity": 1,
+                "width": 1,
+                "visibility": "none",
+                "level": "upper",
+                "metadata": {
+                    "layerName": "Bronx Zoo",
+                    "sourceURL": "",
+                    "sourceName": "",
+                    "sourceDesc": ""
+                }
+            },
+            {
+                "id": "topography", 
                 "data": "contour_sm.geojson",
                 "type": "line",
                 "symbology": "single", 
                 "symbolName": "Topographic contour (10ft)",
-                "color": "#960267",
-                "opacity": 1,
+                "color": "#000000",
+                "opacity": 0.85,
                 "width": 0.5,
                 "visibility": "none",
-                "level": "top",
+                "level": "upper",
                 "metadata": {
                     "layerName": "Topography",
-                    "sourceURL": "https://data.cityofnewyork.us/City-Government/Topobathymetric-LiDAR-Data-2017-/7sc8-jtbz/about_data",
+                    "sourceURL": "https://data.cityofnewyork.us/City-Government/upperobathymetric-LiDAR-Data-2017-/7sc8-jtbz/about_data",
                     "sourceName": "Topobathymetric LiDAR Data (2017)",
                     "sourceDesc": "Topobathymetric data collected between 5/03/2017 and 5/17/2017 by the NYC Office of Technology and Innovation (OTI)."
                 }
@@ -91,33 +164,30 @@
             "symbology": "multi", 
             "classField": "Wetland Type",
             "classifications": {
-                "Emergent Wetlands": {
+                "Emergent Wetland": {
                     "color": "#d9fa6b",
                     "description": "Wetlands found in transitional riparian zones between aquatic and terrestrial ecosystems."
                 }, 
-                "Estuarine Wetlands": {
+                "Estuarine Wetland": {
                     "color": "#06bfaa",
-                    "description": "Wetlands found along the coast where freshwater systems meet the ocean. They are characterized by brackish water and tidal activity."
+                    "description": "Wetland found along the coast where freshwater systems meet the ocean. They are characterized by brackish water and tidal activity."
                 }, 
-                "Forested Wetlands": {
+                "Forested Wetland": {
                     "color": "#3e590f",
-                    "description": "Wetlands dominated by flood-tolerant tree species."
+                    "description": "Wetland dominated by flood-tolerant tree species."
                 },
-                "Scrub/Shrub Wetlands": {
+                "Scrub/Shrub Wetland": {
                     "color": "#33cc38", 
-                    "description": "dominated by flood-tolerant woody shrubs standing less than 20 ft tall."
-                }, 
-                "Water-Estuarine": {
-                    "color":  "#7cebb2"
+                    "description": "Wetland dominated by flood-tolerant woody shrubs standing less than 20 ft tall."
                 }
             },
             "visibility": "visible",                
-            "level": "top",
+            "level": "upper",
             "metadata": {
                 "layerName": "Wetlands",
                 "sourceName": "NYC Wetlands",
                 "sourceURL": "https://data.cityofnewyork.us/dataset/NYC-Wetlands/p48c-iqtu/about_data",
-                "sourceDesc": "Dataset developed by NYC Parks using remote sensing, object-based image analysis and field work to locate wetlands. Dataset initiated in 2016, with field work beginning 2020.",
+                "sourceDesc": "Dataset developed by NYC Parks using remote sensing, object-lowerd image analysis and field work to locate wetlands. Dataset initiated in 2016, with field work beginning 2020.",
                 "fields": ["Wetland Type"]
             }
         },
@@ -128,22 +198,22 @@
             "symbology": "multi",  
             "classField": "Wetland type",
             "classifications":{
-                "Forested Wetlands": {
+                "Forested Wetland": {
                     "color": "#53731a",
-                    "description": "Wetlands dominated by flood-tolerant tree species."
+                    "description": "Wetland dominated by flood-tolerant tree species."
                 }, 
-                "Freshwater Wetlands": {
+                "Freshwater Wetland": {
                     "color": "#026ed4",
-                    "description": "Wetlands inundated by freshwater instead of brackish or saline water. Generally non-tidal, but can be tidal."
+                    "description": "Wetland inundated by freshwater instead of brackish or saline water. Generally non-tidal, but can be tidal."
                 }, 
-                "Tidal Wetlands": {
+                "Tidal Wetland": {
                     "color": "#05e3d4",
-                    "description": "Wetlands subject to fluctuating water levels due to tidal activity and are characterized by distinct low and high marsh zones. Commonly brackish or saline, but can be freshwater."
+                    "description": "Wetland subject to fluctuating water levels due to tidal activity and are characterized by distinct low and high marsh zones. Commonly brackish or saline, but can be freshwater."
                 }
             },
             "visibility": "visible",
             "opacity": 1,
-            "level": "top",
+            "level": "upper",
             "metadata": {
                 "layerName": "Ecological Cover Type - Wetlands",
                 "sourceURL": "https://naturalareasnyc.org/data-sets-for-download/",
@@ -152,109 +222,84 @@
                 "name": "Ecological Covertype",
                 "fields": ["Wetland type"]
             }
-        },
-        { 
-            "id": "hydric-soils", 
-            "symbolName": "Hydric soil",
-            "data": "hydric.geojson",
-            "opacity": 1,
-            "type": "fill",
-            "symbology": "single", 
-            "color": "#a6052b",
-            "visibility": "none",                
-            "level": "top",
-            "metadata": {
-                "layerName": "Hydric soils",
-                "description": "Hydric soils are soils one of three essential characteristics of wetlands. These soils are formed under conditions of saturation, flooding, or ponding long enough to develop anaerobic conditions in the upper part of the soil profile.",
-                "sourceName": "Soil Survey of Bronx River Watershed, Bronx, New York",
-                "sourceDesc": "The hydric soils in this layer are identified in the 2006 Soil Survey of the Bronx River Watershed. Fieldwork and soil characterization for this survey was conducted soil scientists with the United States Department of Agriculture-Natural Resources Conservation Service, the NYC Soil and Water Conservation District and Cornell University Agricultural Experimental Station.",
-                "sourceURL": "https://www.soilandwater.nyc/files/e52c99988/bronx_river_soil_survey_report.pdf",
-                "fields": ["Soil subgroup"]
-            }
-        },
-        { 
-            "id": "paved-marshland", 
-            "symbolName": "Pavement & buildings, tidal marsh substratum",
-            "data": "paved_marsh.geojson",
-            "opacity": 1,
-            "type": "fill",
-            "symbology": "single", 
-            "color": "#a4bab5",
-            "visibility": "none",                
-            "level": "base",
-            "metadata": {
-                "layerName": "Paved marshland",
-                "description": "Paved marshland includes land where tidal marsh was once likely the dominant parent material, that are now over 90% pavement and buildings.",
-                "sourceName": "Soil Survey of Bronx River Watershed, Bronx, New York",
-                "sourceDesc": "The hydric soils in this layer are identified in the 2006 Soil Survey of the Bronx River Watershed. Fieldwork and soil characterization for this survey was conducted soil scientists with the United States Department of Agriculture-Natural Resources Conservation Service, the NYC Soil and Water Conservation District and Cornell University Agricultural Experimental Station.",
-                "sourceURL": "https://www.soilandwater.nyc/files/e52c99988/bronx_river_soil_survey_report.pdf",
-                "fields": ["Soil subgroup"]
-            }
-        },
-        { 
-            "id": "soil-potential", 
-            "data": "potential_wetland_soils.geojson",
-            "opacity": 1,
-            "type": "fill",
-            "symbology": "multi", 
-            "classField": "potential",
-            "classifications": {
-                "Good": {
-                    "color": "#de5100",
-                    "description": "Indicates that a wetland is easily established, improved, or maintained with the existing soil."
-                },
-                "Fair": {
-                    "color": "#ff9c63",
-                    "description": "Indicates that a wetland can be established, improved, or maintained in most places with the existing soil."
-                }
-            },
-            "visibility": "none",                
-            "level": "top",
-            "metadata": {
-                "layerName": "Wetland Soil Potential",
-                "sourceName": "Soil Survey of Bronx River Watershed, Bronx, New York",
-                "description": "Locations where the soil demonstrates potential for wetland establishment.",
-                "sourceDesc": "The hydric soils in this layer are identified in the 2006 Soil Survey of the Bronx River Watershed. Fieldwork and soil characterization for this survey was conducted soil scientists with the United States Department of Agriculture-Natural Resources Conservation Service, the NYC Soil and Water Conservation District and Cornell University Agricultural Experimental Station.",
-                "sourceURL": "https://www.soilandwater.nyc/files/e52c99988/bronx_river_soil_survey_report.pdf",
-                "fields": ["Potential", "Soil subgroup"]
-
-            }
-        },
-        { 
-            "id": "historic-wetlands", 
-            "data": "1781_map.geojson",
-            "type": "fill",
-            "symbology": "multi",  
-            "classField": "Ecosystem",
-            "classifications":{
-                "Freshwater Marsh": {
-                    "color": "#98faf7",
-                    "description": "Marsh ecosystem with a unidirectional flow of freshwater from inland toward the sea."
-                }, 
-                "Salt Marsh": {
-                    "color": "#adfa98",
-                    "description": "Marsh ecosystem drained by salt water brought in by the tides."
-                }, 
-                "River, Stream": {
-                    "color": "#3577d4"
-                }
-            },
-            "visibility": "none",
-            "opacity": 0.5,
-            "level": "top",
-            "metadata": {
-                "layerName": "Historical Bronx River Watershed, 1781-1851",
-                "sourceURL": "https://www.soilandwater.nyc/files/e52c99988/bronx_river_soil_survey_report.pdf",
-                "sourceName": "Sanderson and LaBruna 2006 Map of Historical Bronx River Watershed",
-                "sourceDesc": "Map created by Eric W. Sanderson and Danielle LaBruna reconstructing the historical ecology of the Bronx River Watershed.",
-                "name": "1781 - 1851 Ecosystem Type",
-                "fields": ["Ecosystem"]
-            }
         }
     ]
   },
+  {"category": "Soil",
+  "layers": [
+    { 
+        "id": "hydric-soils", 
+        "symbolName": "Hydric soil",
+        "data": "hydric.geojson",
+        "opacity": 1,
+        "type": "fill",
+        "symbology": "single", 
+        "color": "#a6052b",
+        "visibility": "none",                
+        "level": "upper",
+        "metadata": {
+            "layerName": "Hydric soils",
+            "description": "Hydric soils are soils one of three essential characteristics of wetlands. These soils are formed under conditions of saturation, flooding, or ponding long enough to develop anaerobic conditions in the upper part of the soil profile.",
+            "sourceName": "Soil Survey of Bronx River Watershed, Bronx, New York",
+            "sourceDesc": "The hydric soils in this layer are identified in the 2006 Soil Survey of the Bronx River Watershed. Fieldwork and soil characterization for this survey was conducted soil scientists with the United States Department of Agriculture-Natural Resources Conservation Service, the NYC Soil and Water Conservation District and Cornell University Agricultural Experimental Station.",
+            "sourceURL": "https://www.soilandwater.nyc/files/e52c99988/bronx_river_soil_survey_report.pdf",
+            "fields": ["Soil subgroup"]
+        }
+    },
+    { 
+        "id": "paved-marshland", 
+        "symbolName": "Pavement & buildings, tidal marsh substratum",
+        "data": "paved_marsh.geojson",
+        "opacity": 1,
+        "type": "fill",
+        "symbology": "single", 
+        "color": "#a4bab5",
+        "visibility": "none",                
+        "level": "lower",
+        "metadata": {
+            "layerName": "Paved marshland",
+            "description": "Paved marshland includes land where tidal marsh was once likely the dominant parent material, that are now over 90% pavement and buildings.",
+            "sourceName": "Soil Survey of Bronx River Watershed, Bronx, New York",
+            "sourceDesc": "The hydric soils in this layer are identified in the 2006 Soil Survey of the Bronx River Watershed. Fieldwork and soil characterization for this survey was conducted soil scientists with the United States Department of Agriculture-Natural Resources Conservation Service, the NYC Soil and Water Conservation District and Cornell University Agricultural Experimental Station.",
+            "sourceURL": "https://www.soilandwater.nyc/files/e52c99988/bronx_river_soil_survey_report.pdf",
+            "fields": ["Soil subgroup"]
+        }
+    },
+    { 
+        "id": "soil-potential", 
+        "data": "potential_wetland_soils.geojson",
+        "opacity": 1,
+        "type": "fill",
+        "symbology": "multi", 
+        "classField": "Potential",
+        "classifications": {
+            "Good": {
+                "color": "#de5100",
+                "description": "Indicates that a wetland is easily established, improved, or maintained with the existing soil."
+            },
+            "Fair": {
+                "color": "#ff9c63",
+                "description": "Indicates that a wetland can be established, improved, or maintained in most places with the existing soil."
+            }
+        },
+        "visibility": "none",                
+        "level": "upper",
+        "metadata": {
+            "layerName": "Wetland Soil Potential",
+            "sourceName": "Soil Survey of Bronx River Watershed, Bronx, New York",
+            "description": "Locations where the soil demonstrates potential for wetland establishment.",
+            "sourceDesc": "The hydric soils in this layer are identified in the 2006 Soil Survey of the Bronx River Watershed. Fieldwork and soil characterization for this survey was conducted soil scientists with the United States Department of Agriculture-Natural Resources Conservation Service, the NYC Soil and Water Conservation District and Cornell University Agricultural Experimental Station.",
+            "sourceURL": "https://www.soilandwater.nyc/files/e52c99988/bronx_river_soil_survey_report.pdf",
+            "fields": ["Potential", "Soil subgroup"]
+
+        }
+    }
+  ]
+
+
+  },
     {
-        "category": "Water Drainage Infrastructure",
+        "category": "Water Infrastructure & Flooding",
         "layers": [
             { 
                 "id": "ms4-locations", 
@@ -269,7 +314,7 @@
                 "color": "#de0270",
                 "symbolName":  "MS4 outfall",
                 "visibility": "visible",
-                "level": "top",
+                "level": "upper",
                 "metadata": {
                     "layerName": "MS4 Outfalls",
                     "description": "Location where the Municipal Separate Storm Sewer System (MS4) discharges stormwater runoff directly into the Bronx River.",
@@ -293,11 +338,11 @@
                 "color": "#ff8a03",
                 "symbolName":  "Combined Sewer Sewage Overflow outfall",
                 "visibility": "visible",
-                "level": "top",
+                "level": "upper",
                 "metadata": {
                     "layerName": "Combined Sewer Overflow",
                     "sourceName": "Combined Sewer Overflows (CSOs) Map",
-                    "description": "Location where th Combine Sewer System dischares stormwater runoff and untreated sewage directly into the Bronx River.",
+                    "description": "Location where the Combine Sewer System dischares stormwater runoff and untreated sewage directly into the Bronx River.",
                     "sourceURL": "https://data.ny.gov/Energy-Environment/Combined-Sewer-Overflows-CSOs-Map/i8hd-rmbi",
                     "sourceDesc": "Map of Combined Sewer Overflows (CSOs) in New York State, as of April 2026.",
                     "fields": ["Outfall"]
@@ -312,7 +357,7 @@
                 "symbolName": "MS4 Drainage Area",
                 "visibility": "none",
                 "opacity": 0.6,
-                "level": "base",
+                "level": "lower",
                 "metadata": {
                     "layerName": "MS4 Drainage Areas",
                     "description": "Land where stormwater runoff is collected into the Municipal Separate Storm Sewer System (MS4) and discharged into the Bronx River or another waterbody within the Bronx River watershed.",
@@ -332,7 +377,7 @@
                 "symbolName": "CSO Drainage Area",
                 "visibility": "none",
                 "opacity": 0.6,
-                "level": "base",
+                "level": "lower",
                 "metadata": {
                     "layerName": "CSO Drainage Areas",
                     "sourceName": "CSO Drainage Areas",
@@ -340,6 +385,101 @@
                     "sourceURL": "https://openseweratlas.tumblr.com/data",
                     "sourceDesc": "Data published by Open Sewer Atlas NYC drainage areas of the area that contributes to each NYC CSO outfall.",
                     "fields": ["Outfall", "Water Usage", "Population"]
+                }
+            },
+            { 
+                "id": "sandy-flood", 
+                "data": "Bx_Sandy_flood_zone.geojson",
+                "type": "fill",
+                "symbology": "single", 
+                "symbolName": "Hurricane Sandy Flood Extent",
+                "color": "#4a2863",
+                "opacity": 0.7,
+                "visibility": "none",
+                "level": "lower",
+                "metadata": {
+                    "layerName": "Hurricane Sandy Flood Zone",
+                    "sourceName": "Sandy Inundation Zone",
+                    "sourceURL": "https://data.cityofnewyork.us/Environment/Sandy-Inundation-Zone/5xsi-dfpx/about_data",
+                    "sourceDesc": "2015 dataset produced by the NYC Department of Small Business Services showing the peak inundation zone from Hurricane Sandy in 2012."               
+                }
+            },
+            { 
+                "id": "2050-flood", 
+                "data": "Bx_2050_100yr_flood_zone.geojson",
+                "type": "fill",
+                "symbology": "single", 
+                "symbolName": "Projected 2050's Flood Extent",
+                "color": "#a094b3",
+                "opacity": 0.7,
+                "visibility": "none",
+                "level": "lower",
+                "metadata": {
+                    "layerName": "Projected 2050's 100-year Flood Zone",
+                    "sourceName": "Sea Level Rise Maps (2050s 100-year Floodplain)",
+                    "sourceURL": "https://data.cityofnewyork.us/Environment/Sea-Level-Rise-Maps-2050s-100-year-Floodplain-/hbw8-2bah",
+                    "sourceDesc": "100-Year Floodplain for the 2050s lowerd on FEMA's Preliminary Work Map data and the New York Panel on Climate Change's 90th Percentile Projects for Sea-Level Rise (31 inches). Data Provided by the Mayor's Office of Long-Term Planning and Sustainability (OLTPS) on behalf of CUNY Institute for Sustainable Cities (CISC) and the New York Panel on Climate Change (NPCC)."               
+                }
+            }  
+        ]
+      },
+      {
+        "category": "Historic Maps",
+        "layers": [
+            { 
+                "id": "1781-wetlands", 
+                "data": "1781_map.geojson",
+                "type": "fill",
+                "symbology": "multi",  
+                "classField": "Ecosystem",
+                "classifications":{
+                    "Freshwater Marsh": {
+                        "color": "#98faf7",
+                        "description": "Marsh ecosystem with a unidirectional flow of freshwater from inland toward the sea."
+                    }, 
+                    "Salt Marsh": {
+                        "color": "#adfa98",
+                        "description": "Marsh ecosystem drained by salt water brought in by the tides."
+                    }, 
+                    "River, Stream": {
+                        "color": "#91bfff"
+                    }
+                },
+                "visibility": "none",
+                "opacity": 0.5,
+                "level": "upper",
+                "metadata": {
+                    "layerName": "Bronx River Watershed, 1781-1851",
+                    "sourceURL": "https://www.soilandwater.nyc/files/e52c99988/bronx_river_soil_survey_report.pdf",
+                    "sourceName": "Sanderson and LaBruna 2006 Map of Historical Bronx River Watershed",
+                    "sourceDesc": "Map created by Eric W. Sanderson and Danielle LaBruna reconstructing the historical ecology of the Bronx River Watershed.",
+                    "name": "1781 - 1851 Ecosystem Type",
+                    "fields": ["Ecosystem"]
+                }
+            },
+            { 
+                "id": "1891-wetlands", 
+                "data": "1891_ecology.geojson",
+                "type": "fill",
+                "symbology": "multi",  
+                "classField": "Ecosystem",
+                "classifications":{
+                    "Wetland": {
+                        "color": "#9dcfb5"
+                    }, 
+                    "Bronx River and tributaries": {
+                        "color": "#064fb8"
+                    }
+                },
+                "visibility": "none",
+                "opacity": 0.5,
+                "level": "upper",
+                "metadata": {
+                    "layerName": "Bronx River Watershed, 1891",
+                    "sourceURL": "https://data.cityofnewyork.us/Environment/Sea-Level-Rise-Maps-2050s-100-year-Floodplain-/hbw8-2bah",
+                    "sourceName": "Sea Level Rise Maps (2050s 100-year Floodplain)",
+                    "sourceDesc": "Land survey map showing the Bronx in 1891, previous extent of wetlands, river path, tributaries and water shed land use.",
+                    "fields": ["Ecosystem"]
                 }
             }
         ]
@@ -356,7 +496,7 @@
                 "color": "#8dbd84",
                 "opacity": 0.5,
                 "visibility": "visible",
-                "level": "base",
+                "level": "lower",
                 "metadata": {
                     "layerName": "Canopy Coverage",
                     "description": "Estimation of existing canopy coverage in the Bronx River watershed.",
@@ -376,10 +516,10 @@
                 "classRange": [0, 40],
                 "colorRange": ["#FFFFFF", "#0000FF"],
                 "visibility": "none",
-                "level": "base",
+                "level": "lower",
                 "metadata": {
                     "layerName": "Practical Canopy",
-                    "description": "Practical Canopy is an estimation of the potential tree canopy that can be attained from the planting and growth of new trees. It does not include canopy growth from existing trees, and is not modeled for natural areas. This layer shows the percent of land area (per Neighborhood Tabulation Area) mapped as practical canopy.",
+                    "description": "Estimation of the potential tree canopy that can be attained from the planting and growth of new trees. Does not include canopy growth from existing trees, and is not modeled for natural areas.",
                     "sourceName": "Practical Canopy for New York City, 2026 Release – Data Layer and Summarized Results",
                     "sourceURL": "https://zenodo.org/records/22117856",
                     "sourceDesc": "Data published by The Nature Conservancy in New York using 2021 land cover data to estimate the opportunity for tree canopy that could potentially be attained from the planting and growth of new trees in NYC." ,              
@@ -387,7 +527,6 @@
                 }
             }
         ]
-
       }
     
 ]

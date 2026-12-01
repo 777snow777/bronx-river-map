@@ -10,26 +10,29 @@ export default function ToggleCategory({category, map, appliedLayers, setApplied
     const toggleCategory = () => {
         if (!map) return;
         const nextState = !catVis;
+        const catLayers = []
         category.layers.forEach((layer) =>{
             map.setLayoutProperty(
                 layer.id,
                 'visibility',
              nextState ? 'visible' : 'none'
             )
-            if (nextState){
-                setAppliedLayers( 
-                    [
-                        ...appliedLayers, 
-                        layer
-                    ]);
-            }else{
-                setAppliedLayers(
-                    appliedLayers.filter(l =>
-                      l.id !== layer.id
-                    )
-                )
-            }
+            catLayers.push(layer)
         })
+        if (nextState){
+            catLayers.filter((layer)=>!appliedLayers.includes(layer))
+            setAppliedLayers( 
+                [
+                    ...appliedLayers, 
+                    ...catLayers
+                ]);
+        }else{
+            setAppliedLayers(
+                appliedLayers.filter(l =>
+                    !catLayers.includes(l)
+                )
+            )
+        }
         setCatVis(nextState)
     };
 
@@ -52,10 +55,7 @@ export default function ToggleCategory({category, map, appliedLayers, setApplied
                 </div>
             </div>
             {viewCat && category.layers.map((layer)=>{
-                return layer.dynamicTime ?
-                    <ToggleDynamicLayer key={layer.id} map={map} layer={layer} appliedLayers={appliedLayers} setAppliedLayers={setAppliedLayers}/>
-                :
-                    <ToggleLayer key={layer.id} map={map} layer={layer} appliedLayers={appliedLayers} setAppliedLayers={setAppliedLayers}/>
+                return <ToggleLayer key={layer.id} map={map} catVis={catVis} layer={layer} appliedLayers={appliedLayers} setAppliedLayers={setAppliedLayers}/>
             })}
         </div>
         
