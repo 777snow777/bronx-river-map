@@ -47,7 +47,7 @@ export default function PlantProfile({map, selectedPlant, prevState, setRightPan
             {(selectedPlant.Origins != "") &&
                 <div className="profile-field">
                     <div className="profile-heading">Plant Origins</div>
-                    <div>{selectedPlant.Origins}</div>
+                    <div className="profile-info">{selectedPlant.Origins}</div>
                 </div>
             }
             {(selectedPlant.Ecological_connections != "") &&
@@ -80,7 +80,7 @@ export default function PlantProfile({map, selectedPlant, prevState, setRightPan
                     <div className="profile-heading">References</div>
                     <ul>
                     {Object.entries(selectedPlant.References.trim().split(" ")).map(([index, ref])=>(
-                       <li className="profile-info reference-text" key={index}><a href={ref}>{ref}</a></li>
+                       <li className="profile-info reference-text" key={index}><a href={ref}>Source</a></li>
                     ))}
                     </ul>
                 </div>

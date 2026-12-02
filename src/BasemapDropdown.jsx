@@ -52,7 +52,7 @@ export default function BasemapDropdown({map, items, onSelect}) {
             e.stopPropagation();
             setIsOpen((prev) => !prev);
         }}
-        >Basemaps Style ▾</button>
+        >Basemap Styles ▾</button>
         {isOpen && (
         <ul className="basemaps-list">
             {items.map((item) => (

@@ -5,12 +5,6 @@ import { renderLayerColor } from "./ToggleLayer";
 export default function DataLayers({map, mapLayers, appliedLayers, setAppliedLayers, setRightPanelState}) {  
     useEffect(() => {
         setRightPanelState("plant-profiles")
-        if (map.getLayer("rsa-sites")) {
-            map.setLayoutProperty('rsa-sites', 'visibility', 'none')
-        }
-        if (map.getLayer("featured-sites")) {
-            map.setLayoutProperty('featured-sites', 'visibility', 'none')
-        }
         map.setPaintProperty('rsa-sites-outline', 'line-opacity', 0)
         map.setPaintProperty('featured-sites-outline', 'line-opacity', 0)
     }, []) 

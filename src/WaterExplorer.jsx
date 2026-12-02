@@ -1,19 +1,19 @@
 import "./panelcontainer.css";
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import water_layers from "./water_layers.json"
 import WaterVis from "./WaterVis";
 export const siteColors = {
     "Muskrat Cove Outfall": "#EE2B2B", 
-    "McLean & Wakefield Aves": "#EE702B",  
-    "Shoelace Park": "#EEB42B", 
-    "Burk Ave Bridge": "#E2EE2B",
-    "Mitsubishi Riverwalk": "#9DEE2B",
-    "River Park at 182nd St": "#59EE2B",
-    "Starlight Park": "#2BEE42",
-    "Concrete Plant Park": "#2BEE87",
-    "Garrison Park": "#2BEECB", 
-    "Hunts Point Riverside Park": "#2BCBEE",
-    "Hunts Point": "#2B87EE",
+    "McLean & Wakefield Aves": "#EEB42B",  
+    "Shoelace Park": "#bdd102", 
+    "Burk Ave Bridge": "#9DEE2B",
+    "Mitsubishi Riverwalk": "#1cb030",
+    "River Park at 182nd St": "#2BEECB",
+    "Starlight Park": "#2BCBEE",
+    "Concrete Plant Park": "#2B87EE",
+    "Garrison Park": "#86cfbf", 
+    "Hunts Point Riverside Park": "#2d7891",
+    "Hunts Point": "#2d3791",
     "Soundview Park": "#a9b1e8",
     "Soundview Park - HP009 Outfall": "#803bf7",
     "Soundview Park South": "#bc9bd4",
@@ -21,8 +21,9 @@ export const siteColors = {
     "Estuary": "#a83485",
     "East River": "#a3023b"
 }
-export default function WaterExplorer({map}) {
+export default function WaterExplorer({map, appliedLayers}) {
     const [expandAbout, setExpandAbout] = useState(false)
+    const [hide, setHide] = useState(true)
 
     function toggleAbout(){
         let next = !expandAbout;
@@ -34,6 +35,30 @@ export default function WaterExplorer({map}) {
         }
         setExpandAbout(next)
     }
+    function toggleLayers(){
+        let next = !hide
+        appliedLayers.forEach((layer)=>{
+            map.setLayoutProperty(layer.id, 'visibility', next ? "none" : "visible") //Checked = Hide layers
+        })  
+        setHide(next)
+    }
+
+    useEffect(()=>{
+        appliedLayers.filter((l) => l.id != "boundary").forEach((layer)=>{
+            map.setLayoutProperty(layer.id, 'visibility', "none") //Checked = Hide layers
+        })  
+        map.setLayoutProperty("water-survey-sites", 'visibility', 'visible')
+
+        return (()=>{
+            map.setLayoutProperty("water-survey-sites", 'visibility', 'none')
+            if (hide){
+                appliedLayers.filter((l) => l.id != "boundary").forEach((layer)=>{
+                    map.setLayoutProperty(layer.id, 'visibility', "visible")
+                })
+            }
+        })
+    },[])
+
 
     return(
         <div className="water-explorer">
@@ -47,6 +72,15 @@ export default function WaterExplorer({map}) {
             </div>
             <div className="explorer-body">
                 <div className="explorer-tool">
+                <div className="toggle-layers">
+                        <div className="custom-checkbox">
+                            <label className="control control--checkbox">
+                                <input type="checkbox" checked={hide} onChange={toggleLayers}/>                        
+                                <div className="control__indicator"></div>
+                            </label>
+                        </div>
+                        <div className="checkbox-label">Hide map layers</div>
+                    </div>
                     {water_layers.map((layer, index) =>(
                         <WaterVis key={index} map={map} layer={layer} />
                     ))}                   

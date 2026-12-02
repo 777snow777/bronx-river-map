@@ -3,7 +3,7 @@ import React, {useEffect, useState} from 'react';
 import WaterChart from "./WaterChart";
 import { siteColors } from "./WaterExplorer";
 export default function WaterVis({map, layer}) {
-    const [sites, setSites] = useState(null)
+    const [sites, setSites] = useState([layer.locations[0]])
     const [selectedData, setSelectedData] = useState(null)
     const [selectedTimeline, setSelectedTimeline] = useState("all")
     const [showSiteList, setShowSiteList] = useState(true)
@@ -44,17 +44,9 @@ export default function WaterVis({map, layer}) {
               }, []);
             datasets.forEach((ds) => ds.points.sort((a, b) => a.x - b.x));
             setSelectedData(datasets)
-            setSites(layer.locations) // set all as true initially
         }
         loadGeoJson()
     }, [])
-
-    useEffect(()=>{
-        map.setLayoutProperty("water-survey-sites", 'visibility', 'visible')
-        return (()=>{
-            map.setLayoutProperty("water-survey-sites", 'visibility', 'none')
-        })
-    })
 
     function updateSelectedSites(e){
         let selectedSite = e.target.name
@@ -67,6 +59,35 @@ export default function WaterVis({map, layer}) {
         });
     }
 
+    function highlighName(name){
+        const currentColor = map.getPaintProperty("water-survey-sites",'circle-color');
+        map.setPaintProperty("water-survey-sites", "circle-color",[
+            'case',
+            ['==', ['get', "Site Name"], name], 
+            "#e6e600",
+            currentColor
+          ]
+          )
+          map.setPaintProperty("water-survey-sites", "circle-stroke-color",[
+            'case',
+            ['==', ['get', "Site Name"], name], 
+            "#e6e600",
+            "#068ebf"
+          ]
+          )
+    }
+
+    function removeHighlighName(name){
+        map.setPaintProperty("water-survey-sites", 'circle-color', [
+            'match',
+            ['get', 'Site Name'],
+            ...Object.entries(siteColors).flat(),
+            "#000000"
+        ]
+        )
+        map.setPaintProperty("water-survey-sites", "circle-stroke-color", "#068ebf")
+    }
+
     function toggleSitesList(){
         let next = !showSiteList
         setShowSiteList(next)
@@ -74,6 +95,10 @@ export default function WaterVis({map, layer}) {
 
     function selectTimeline(e){
         setSelectedTimeline(e.target.value)
+    }
+
+    function selectAllSites(e){
+        setSites(layer.locations)
     }
 
     return (
@@ -88,19 +113,21 @@ export default function WaterVis({map, layer}) {
                     ))}
                 </select>
                 <div className="water-sites-list">
+                    <div className="filter-heading">Survey Sites (North to South):</div>
                     {showSiteList ?
                         <div className="toggle-site-list" onClick={toggleSitesList}>-</div>
                         :
                         <div className="toggle-site-list" onClick={toggleSitesList}>+</div>
                     }
-                    <div className="filter-heading">Survey Sites (North to South):</div>
 
                 </div>
                 {sites && <div className="sites" style={{display: showSiteList ? "block" : "none"}}>
+                    <div className="select-all-sites" onClick={selectAllSites}> Select All</div> 
                     {layer.locations.map((site, index)=>(
-                        <div className="select-site" key={index}>
+                        <div className="select-site" key={index} onMouseEnter={()=>highlighName(site)} onMouseLeave={()=>removeHighlighName(site)}>
                             <input type="checkbox" checked={sites.includes(site)} name={site} onChange={updateSelectedSites}/>
                             <span>{site}</span>
+                            <div className={"circle-legend"} style={{background: siteColors[site]}}></div>
                         </div>
                     ))}
                 </div>}

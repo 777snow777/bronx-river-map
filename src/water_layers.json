@@ -20,7 +20,7 @@
             "min": 12,
             "max": 26.33,
             "classField": "salinity",
-            "locations": ["East River", "Estuary", "Garrison Park", "Hunts Point", "Soundview Park", "Soundview Park South"],
+            "locations": ["Soundview Park South", "Soundview Park","Hunts Point", "Garrison Park", "Estuary", "East River"],
             "years": ["2019", "2021","2022"],
             "descripltion": "Increasing salinity from road salts and sewage lowers biodiversity by creating an ecosystem where only pollution-tolerant species can thrive."
 
@@ -35,7 +35,7 @@
             "max": 9,
             "color": "#0b55bb",
             "opacity": 0,
-            "locations": ["East River", "Estuary", "Garrison Park", "Hunts Point", "Soundview Park", "Soundview Park South"],
+            "locations": ["Soundview Park South", "Soundview Park","Hunts Point", "Garrison Park", "Estuary", "East River"],
             "years": ["2019", "2021","2022"],
             "metadata": {
                 "sourceURL": "",
@@ -50,7 +50,7 @@
             "classField": "temp",
             "min": 13,
             "max": 24,
-            "locations": ["East River", "Estuary", "Garrison Park", "Hunts Point", "Soundview Park", "Soundview Park South"],
+            "locations": ["Soundview Park South", "Soundview Park","Hunts Point", "Garrison Park", "Estuary", "East River"],
             "years": ["2019", "2021","2022"],
             "metadata": {
                 "sourceURL": "",
@@ -65,7 +65,7 @@
             "classField": "turbidity",
             "min": -18420,
             "max": 7834,
-            "locations": ["East River", "Estuary", "Garrison Park", "Hunts Point", "Soundview Park", "Soundview Park South"],
+            "locations": ["Soundview Park South", "Soundview Park","Hunts Point", "Garrison Park", "Estuary", "East River"],
             "years": ["2019", "2021","2022"],
             "metadata": {
                 "sourceURL": "",

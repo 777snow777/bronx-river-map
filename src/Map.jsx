@@ -43,19 +43,6 @@ let BASEMAPS = [
 let lpiFn = "lpi_observations.csv"
 let rsaFn = "full_site_summaries.csv"
 let POPUP_LAYERS = ['nyc-parks-wetlands', 'nac-wetlands', 'hydric-soils', 'practical-canopy', 'water-survey-sites', "1781-wetlands", "parks", "paved-marshland", "soil-potential", "ms4-locations", "cso-locations"] 
-function loadSVG(map, isDynamic, id, url, size) {
-  return new Promise((resolve, reject) => {
-    const img = new Image(size, size);
-    img.onload = () => {
-      if (!map.hasImage(id)) {
-        map.addImage(id, img, { sdf: isDynamic });
-      }
-      resolve();
-    };
-    img.onerror = reject;
-    img.src = url;
-  });
-}
 
 function getColor(layer){
   let color = ""
@@ -407,26 +394,25 @@ export default function MapComponent({map, mapReady, setMapReady, mapLayers, set
             type: 'geojson',
             data: 'water_sites.geojson'
           });
-          await loadSVG(map.current, true, 'site-icon', "map-marker.svg", 64);
 
           map.current.addLayer({
             'id': 'water-survey-sites',
-            'type': 'symbol',
+            'type': 'circle',
             'source': 'water-survey-sites-src',
             paint: {
-                'icon-color':  [
+                'circle-color':  [
                     'match',
                     ['get', 'Site Name'],
                     ...Object.entries(siteColors).flat(),
                     "#000000"
-                ]
+                ],
+                'circle-stroke-width': 1,
+                'circle-radius': 6,
+                "circle-opacity": 0.85,
+                "circle-stroke-color": "#068ebf"
             },
             layout: {
-              'icon-image': 'site-icon',
-              'icon-size': 0.4,
               'visibility': 'none',
-              'icon-allow-overlap': true,
-              'icon-ignore-placement': true,
             },
             metadata: {
                 "name" : "Water Survey Site",

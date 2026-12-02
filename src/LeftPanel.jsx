@@ -15,7 +15,7 @@ export default function LeftPanel({leftPanelState, setLeftPanelState, leftStateR
             case "featured-sites":
                 return (<FeaturedSites map={map} setSiteData={setSiteData} setRightPanelState={setRightPanelState}/>)
             case "water":
-                return (<WaterExplorer map={map}/>)
+                return (<WaterExplorer map={map} appliedLayers={appliedLayers}/>)
             default:
                 return (<DataLayers map={map} mapLayers={mapLayers}/>)
         }

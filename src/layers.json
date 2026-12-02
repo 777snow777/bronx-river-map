@@ -97,6 +97,24 @@
                 }
             },
             {
+                "id": "topography", 
+                "data": "contour_sm.geojson",
+                "type": "line",
+                "symbology": "single", 
+                "symbolName": "Topographic contour (10ft)",
+                "color": "#000000",
+                "opacity": 0.85,
+                "width": 0.5,
+                "visibility": "none",
+                "level": "upper",
+                "metadata": {
+                    "layerName": "Topography",
+                    "sourceURL": "https://data.cityofnewyork.us/City-Government/upperobathymetric-LiDAR-Data-2017-/7sc8-jtbz/about_data",
+                    "sourceName": "Topobathymetric LiDAR Data (2017)",
+                    "sourceDesc": "Topobathymetric data collected between 5/03/2017 and 5/17/2017 by the NYC Office of Technology and Innovation (OTI)."
+                }
+            },
+            {
                 "id": "nybg", 
                 "data": "nybg.geojson",
                 "type": "line",
@@ -104,7 +122,7 @@
                 "symbolName": "NYBG boundary",
                 "color": "#c4b102",
                 "opacity": 1,
-                "width": 1,
+                "width": 1.5,
                 "visibility": "none",
                 "level": "upper",
                 "metadata": {
@@ -122,7 +140,7 @@
                 "symbolName": "Bronx Zoo boundary",
                 "color": "#8f4aff",
                 "opacity": 1,
-                "width": 1,
+                "width": 1.5,
                 "visibility": "none",
                 "level": "upper",
                 "metadata": {
@@ -130,24 +148,6 @@
                     "sourceURL": "",
                     "sourceName": "",
                     "sourceDesc": ""
-                }
-            },
-            {
-                "id": "topography", 
-                "data": "contour_sm.geojson",
-                "type": "line",
-                "symbology": "single", 
-                "symbolName": "Topographic contour (10ft)",
-                "color": "#000000",
-                "opacity": 0.85,
-                "width": 0.5,
-                "visibility": "none",
-                "level": "upper",
-                "metadata": {
-                    "layerName": "Topography",
-                    "sourceURL": "https://data.cityofnewyork.us/City-Government/upperobathymetric-LiDAR-Data-2017-/7sc8-jtbz/about_data",
-                    "sourceName": "Topobathymetric LiDAR Data (2017)",
-                    "sourceDesc": "Topobathymetric data collected between 5/03/2017 and 5/17/2017 by the NYC Office of Technology and Innovation (OTI)."
                 }
             }
         ]

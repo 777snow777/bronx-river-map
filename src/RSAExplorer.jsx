@@ -50,11 +50,11 @@ export default function RsaExplorer({map, appliedLayers, plantProfiles}) {
             map.setLayoutProperty(layer.id, 'visibility', "none") //Checked = Hide layers
         })  
         map.setLayoutProperty('rsa-sites', 'visibility', 'visible')
-        map.setLayoutProperty('featured-sites', 'visibility', 'none')
-        map.setPaintProperty('featured-sites-outline', 'line-opacity', 0)
         map.setPaintProperty('rsa-sites-outline', 'line-opacity', 1);
         
         return (()=>{
+            map.setLayoutProperty('rsa-sites', 'visibility', 'none')
+            map.setPaintProperty('rsa-sites-outline', 'line-opacity', 0);
             if (hide){
                 appliedLayers.filter((l) => l.id != "boundary").forEach((layer)=>{
                     map.setLayoutProperty(layer.id, 'visibility', "visible")

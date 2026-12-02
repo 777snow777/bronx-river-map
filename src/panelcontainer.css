@@ -988,7 +988,7 @@ label{
     margin-right: 5%;
 }
 
-.layer-class:hover, .layer-single:hover{
+.layer-class:hover, .layer-single:hover, .select-site:hover{
     border: 1px solid #e6e600;
     background-color: #fafab472;
     cursor: pointer;
@@ -1086,6 +1086,12 @@ label{
     height: 15px;
     width: 15px;
     border-radius: 50%;
+}
+.circle-legend{
+    height: 8px;
+    width: 8px;
+    border-radius: 50%;
+    border: 0.5px solid #068ebf;
 }
 
 .data-vis{
@@ -1494,6 +1500,19 @@ label{
     border-color: var(--map-accent-color);
 }
 
+.select-all-sites{
+    font-size: 0.8em;
+    text-decoration: underline;
+    color: rgb(59, 58, 58);
+    text-align: center;
+    width: 100%;
+}
+.select-all-sites:hover{
+    font-weight: 600;
+    color: black;
+    cursor: pointer;
+}
+
 .water-category{
     border: 1px solid var(--map-accent-color);
     margin: 3% 2%;
@@ -1506,6 +1525,8 @@ label{
     display: flex;
     font-size: 0.7em;
     width: 100%;
+    justify-content: space-between;
+    align-items: center;
 }
 
 .chart-water{
@@ -1547,7 +1568,7 @@ label{
 }
 .water-sites-list{
     display: flex;
-    justify-content: start;
+    justify-content: space-between;
     padding-right: 2%;
     align-items: baseline;
     margin-top: 2%;

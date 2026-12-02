@@ -46,6 +46,7 @@ export default function WaterChart({sites, datasets, timeline, layer}){
         {series && <div className="chart-water" style={{width: "100%"}}>
             <div style={{paddingTop: "2%", textAlign: "center", fontWeight: 600}}>{layer.symbolName}</div>
             <LineChart
+                hideLegend
                 xAxis={[
                     {
                       data: xValues,
