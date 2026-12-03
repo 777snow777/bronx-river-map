@@ -33,14 +33,21 @@ function removeHighlight(e, map, layer, value="all"){
   }
 }
 
-export function renderLayerColor(map, layer){
+export function renderLayerColor(map, layer, showDesc){
   switch (layer.symbology){
     case "multi":
       return (
         Object.entries(layer.classifications).map(([key, value]) => (
-          <div className="layer-class" key={key}  onMouseEnter={(e)=>highlightLayer(e, map, layer, key)} onMouseLeave={(e)=>removeHighlight(e, map, layer, key)}>
+          <div className="layer-class" key={key} onMouseEnter={(e)=>highlightLayer(e, map, layer, key)} onMouseLeave={(e)=>removeHighlight(e, map, layer, key)}>
             <div className={layer.type+"-color"} style={{backgroundColor: value.color}}></div>
-            <div>{key}</div>
+            <div class="layer-text">
+                <div>{key}</div>
+                {value.description && showDesc && 
+                  <div className="class-desc">
+                    {value.description}
+                  </div>
+                }
+            </div>          
           </div>
           ))
       )
@@ -133,7 +140,7 @@ export default function ToggleLayer({ map, layer, catVis, appliedLayers, setAppl
                 </div>
                 }
                 <div className="data-vis">
-                    {layerVis && renderLayerColor(map, layer)}
+                    {layerVis && renderLayerColor(map, layer, true)}
                 </div>
             </div>  
         </div>

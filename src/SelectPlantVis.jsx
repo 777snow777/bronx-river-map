@@ -2,21 +2,23 @@ import React, {useRef, useState, useEffect} from 'react';
 import { renderLayer } from "./Map";
 
 export default function PlantVis({map, layers, label}) {
-    const [selectedGroup, setSelectedGroup] = useState(layers[0].id)
+    const [selectedGroup, setSelectedGroup] = useState(layers[0])
     const currSelected = useRef(selectedGroup)
     function handleChangeGroup(event){
         let id = event.target.value
-        if (id == currSelected.current){return}
-        map.setPaintProperty(currSelected.current, 'fill-opacity', 0);
-        setSelectedGroup(id)
-        currSelected.current = id
-        let layer = layers.find((layer)=>layer.id == id)
-        if (!map.getLayer(layer.id)) {
-            renderLayer(layer, map)
+        let sel = layers.find((l)=> l.id == id)
+        if (sel == currSelected.current){return}
+        map.setPaintProperty(currSelected.current.id, 'fill-opacity', 0);
+        setSelectedGroup(sel)
+        console.log(currSelected.current)
+        currSelected.current = sel
+        // let layer = layers.find((layer)=>layer.id == id)
+        if (!map.getLayer(sel.id)) {
+            renderLayer(sel, map)
         }else{
-            map.setPaintProperty(layer.id, 'fill-opacity', 1);
+            map.setPaintProperty(sel.id, 'fill-opacity', 1);
         }
-        map.moveLayer(layer.id, "rsa-sites");
+        map.moveLayer(sel.id, "rsa-sites");
         
     }
     
@@ -28,8 +30,8 @@ export default function PlantVis({map, layers, label}) {
         }
         map.moveLayer(layers[0].id, "rsa-sites");
         return () => {
-            if (currSelected.current != "none"){
-                map.setPaintProperty(currSelected.current, 'fill-opacity', 0);
+            if (currSelected.current != null){
+                map.setPaintProperty(currSelected.current.id, 'fill-opacity', 0);
             }
         };
     }, [])
@@ -37,15 +39,16 @@ export default function PlantVis({map, layers, label}) {
         <div className="explorer-inner">
             <div className="rsa-ctrls">
                 <div className="filter-heading">Plant group</div>
-                <select className="plant-group" name="plantGroup" value={currSelected.current} onChange={(e)=>{handleChangeGroup(e)}}>
+                <select className="plant-group" name="plantGroup" value={currSelected.current.id} onChange={(e)=>{handleChangeGroup(e)}}>
                     {layers.map((layer, index) => (
                         <option key={index} value={layer.id}>{layer.label}</option>
                     ))}
                 </select>
-                {(currSelected.current != "none") && 
+                {(currSelected.current != null) && 
                 <>
-                    <div className="layer-single">
-                        <div className={"gradient-color"} style={{background: `linear-gradient(to top, #FFFFFF, ${(currSelected.current.includes("invasive")) ? '#e30202' : '#0202d4'}`}}></div>
+                    <div className="layer-gradient">
+                        <div className="gradient-color" style={{background: `linear-gradient(to top, #FFFFFF, ${(currSelected.current.id.includes("invasive")) ? '#e30202' : '#0202d4'}`}}></div>
+                        <div className="gradient-scale"><div>{currSelected.current.classRange[1]}</div><div>{currSelected.current.classRange[0]}</div></div>
                         <div>{label}</div>
                     </div>
                     <div className="layer-single">

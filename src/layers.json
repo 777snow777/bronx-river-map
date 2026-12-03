@@ -166,19 +166,19 @@
             "classifications": {
                 "Emergent Wetland": {
                     "color": "#d9fa6b",
-                    "description": "Wetlands found in transitional riparian zones between aquatic and terrestrial ecosystems."
+                    "description": "Found in transitional riparian zones between aquatic and terrestrial ecosystems."
                 }, 
                 "Estuarine Wetland": {
                     "color": "#06bfaa",
-                    "description": "Wetland found along the coast where freshwater systems meet the ocean. They are characterized by brackish water and tidal activity."
+                    "description": "Found along the coast where freshwater systems meet the ocean. They are characterized by brackish water and tidal activity."
                 }, 
                 "Forested Wetland": {
                     "color": "#3e590f",
-                    "description": "Wetland dominated by flood-tolerant tree species."
+                    "description": "Dominated by flood-tolerant tree species."
                 },
                 "Scrub/Shrub Wetland": {
                     "color": "#33cc38", 
-                    "description": "Wetland dominated by flood-tolerant woody shrubs standing less than 20 ft tall."
+                    "description": "Dominated by flood-tolerant woody shrubs standing less than 20 ft tall."
                 }
             },
             "visibility": "visible",                
@@ -200,15 +200,15 @@
             "classifications":{
                 "Forested Wetland": {
                     "color": "#53731a",
-                    "description": "Wetland dominated by flood-tolerant tree species."
+                    "description": "Dominated by flood-tolerant tree species."
                 }, 
                 "Freshwater Wetland": {
                     "color": "#026ed4",
-                    "description": "Wetland inundated by freshwater instead of brackish or saline water. Generally non-tidal, but can be tidal."
+                    "description": "Inundated by freshwater instead of brackish or saline water. Generally non-tidal, but can be tidal."
                 }, 
                 "Tidal Wetland": {
                     "color": "#05e3d4",
-                    "description": "Wetland subject to fluctuating water levels due to tidal activity and are characterized by distinct low and high marsh zones. Commonly brackish or saline, but can be freshwater."
+                    "description": "Subject to fluctuating water levels due to tidal activity and are characterized by distinct low and high marsh zones. Commonly brackish or saline, but can be freshwater."
                 }
             },
             "visibility": "visible",

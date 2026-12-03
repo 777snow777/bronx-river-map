@@ -7,6 +7,7 @@ export default function WaterVis({map, layer}) {
     const [selectedData, setSelectedData] = useState(null)
     const [selectedTimeline, setSelectedTimeline] = useState("all")
     const [showSiteList, setShowSiteList] = useState(true)
+    const [showMetadata, setShowMetadata] = useState(false)
     useEffect(()=>{
         async function loadGeoJson() {
             const response = await fetch(layer.data);
@@ -100,10 +101,18 @@ export default function WaterVis({map, layer}) {
     function selectAllSites(e){
         setSites(layer.locations)
     }
-
     return (
         <div className="water-category">
-            <div className="water-heading">{layer.label}</div>
+            <div className="water-heading">
+                <div className="water-title">{layer.label}</div>
+                <button className="toggle-info" aria-label="More info" onClick={()=>setShowMetadata(!showMetadata)}>
+                  ℹ
+                </button>
+            </div>
+            {showMetadata && <div className="water-meta">
+                {layer.description && <div className="water-desc">{layer.description}</div>}
+                <div style={{fontWeight: 700}}>Source Data: <a href={layer.sourceURL}>{layer.sourceName}</a></div>
+            </div>}
             <div className="water-ctrls">
                 <div className="filter-heading">Timeline</div>
                 <select className="select-timeline" value={selectedTimeline} onChange={selectTimeline}>
@@ -125,8 +134,10 @@ export default function WaterVis({map, layer}) {
                     <div className="select-all-sites" onClick={selectAllSites}> Select All</div> 
                     {layer.locations.map((site, index)=>(
                         <div className="select-site" key={index} onMouseEnter={()=>highlighName(site)} onMouseLeave={()=>removeHighlighName(site)}>
-                            <input type="checkbox" checked={sites.includes(site)} name={site} onChange={updateSelectedSites}/>
-                            <span>{site}</span>
+                            <div>
+                                <input type="checkbox" checked={sites.includes(site)} name={site} onChange={updateSelectedSites}/>
+                                <span>{site}</span>
+                            </div>
                             <div className={"circle-legend"} style={{background: siteColors[site]}}></div>
                         </div>
                     ))}

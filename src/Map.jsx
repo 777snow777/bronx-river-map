@@ -299,7 +299,7 @@ export default function MapComponent({map, mapReady, setMapReady, mapLayers, set
                     ['boolean', ['feature-state', 'hover'], false],
                     ['boolean', ['feature-state', 'selected'], false]
                   ],
-                  0.7,
+                  0.6,
                   0.3
               ],
               'fill-outline-color': '#000000' 
@@ -320,14 +320,32 @@ export default function MapComponent({map, mapReady, setMapReady, mapLayers, set
                       ['boolean', ['feature-state', 'hover'], false],
                       ['boolean', ['feature-state', 'selected'], false]
                     ],
-                  3.5,
-                  1
+                  2,
+                  1.5
                 ],
               'line-opacity': 0
             },
             'layout': {
                 'visibility': "visible"
             },
+        });
+        map.current.addSource('obp-sites-src', {
+          type: 'geojson',
+          data: 'obp_10m.geojson'
+        });
+
+        map.current.addLayer({
+          'id': 'obp-sites',
+          'type': 'line',
+          'source': 'obp-sites-src',
+          paint: {
+              'line-color':  "#50b305",
+              'line-opacity': 0,
+              'line-width': 1
+          },
+          'layout': {
+            'visibility': "visible"
+        }
         });
           map.current.addSource('inat-obs', {
                   'type': 'geojson',

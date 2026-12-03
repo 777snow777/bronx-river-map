@@ -5,16 +5,17 @@ import SpeciesTable from "./SpeciesTable";
 import PlantVis from "./SelectPlantVis";
 import WetlandPlantFinder from "./WetlandPlantLocator";
 let descriptions ={
-    "ground-cover": "Herbaceous coverage reflects the percent of canopy at each site embodied by the selected plant group. Darker shading indicates the plant group covers higher percent of the canopy.",
-    "woody-hect": "Woody stems per hectare are calculated based on the species observed at each site. Darker shading indicates a higher volume of plants from the selected group.",
-    "woody-disp": "The table below lists common species within the surveyed ecosystems. \n\n Select a species to see its occurrence throughout the watershed. Woody species occurrence is determined by the species' percent of total stems per site. Herbaceous species occurrence is determined by the percentage of canopy covered by the species per site.",
-    "wetland-loc": "The table below lists species observed within the surveyed ecosystems that have the following Wetland Indicator Status: \n\n Obligative: At least 99% occur in wetlands \n Facultative Wetland: Usually occur in wetlands, but may occur in non-wetlands \n\n Select a species to see the ecosystems where it was observed."
+    "ground-cover": "Highlights the percent of herbaceous canopy coverage at each site site that is native or invasive. Darker shading indicates the plant group covers higher percent of the canopy.",
+    "woody-hect": "Highlights the estimated count of native or invasive woody plants per hectare across different canopy tiers, based on the observed species at each site. Darker shading indicates a higher volume of plants from the selected group.",
+    "woody-disp": "Highlights the overall most commonly observed species among the surveyed ecosystems. \n\n Select a species to see its occurrence throughout the watershed. Woody species occurrence is determined by the species' percent of total stems per site. Herbaceous species occurrence is determined by the percentage of canopy covered by the species per site.",
+    "wetland-loc": "Highlights species within the surveyed ecosystems that are known to frequently occur in wetlands. Due to the fragmentation of weltands in the waterhsed, these wetland plants often make up a very small percentage of the surveyed ecosystem. Use this tool to locate these areas where wetland plants exist. \n\n Select a species to see the ecosystems where it was observed."
 }
 
 export default function RsaExplorer({map, appliedLayers, plantProfiles}) {
     const [selectedType, setSelectedType] = useState("woody-disp")
     const [expandAbout, setExpandAbout] = useState(false)
     const [expandGuide, setExpandGuide] = useState(false)
+    const [expandLegend, setExpandLegend] = useState(true)
     const [hide, setHide] = useState(true)
     function handleTypeChange(event){
         let category = event.target
@@ -45,16 +46,31 @@ export default function RsaExplorer({map, appliedLayers, plantProfiles}) {
         setExpandGuide(next)
     }
 
+
+    function toggleLegend(){
+        let next = !expandGuide;
+        let indicator = document.getElementById("expand-legend")
+        if (next){
+            indicator.innerHTML = "-"
+        }else{
+            indicator.innerHTML = "+"
+        }
+        setExpandLegend(next)
+    }
+
     useEffect(()=>{
         appliedLayers.filter((l) => l.id != "boundary").forEach((layer)=>{
             map.setLayoutProperty(layer.id, 'visibility', "none") //Checked = Hide layers
         })  
         map.setLayoutProperty('rsa-sites', 'visibility', 'visible')
         map.setPaintProperty('rsa-sites-outline', 'line-opacity', 1);
-        
+        map.setPaintProperty('obp-sites', 'line-opacity', 1);
+
         return (()=>{
             map.setLayoutProperty('rsa-sites', 'visibility', 'none')
             map.setPaintProperty('rsa-sites-outline', 'line-opacity', 0);
+            map.setPaintProperty('obp-sites', 'line-opacity', 0);
+
             if (hide){
                 appliedLayers.filter((l) => l.id != "boundary").forEach((layer)=>{
                     map.setLayoutProperty(layer.id, 'visibility', "visible")
@@ -83,74 +99,44 @@ export default function RsaExplorer({map, appliedLayers, plantProfiles}) {
                         <div className="explorer-meta-heading" style={{fontWeight: 800}}  onClick={toggleGuide}><span id="expand-guide">+</span> How to use</div>
                         <div className="explorer-meta-body" style={{display: (expandGuide == true) ? "block": "none"}}><p>Select one of the survey sites (outlined in black) on the map to view the ecology of a specific location. Expand one of the tools below to assess the survey results across the watershed.</p></div>
                     </div>
+                    <div className="explorer-meta">
+                        <div className="explorer-meta-heading" style={{fontWeight: 800}}  onClick={toggleLegend}><span id="expand-legend">+</span> Map Legend</div>
+                        <div className="explorer-meta-body" style={{display: (expandLegend == true) ? "block": "none"}}>
+                            <div className="explorer-legend-item"><span>Survey site boundary</span><div className="site-outline-legend"></div></div>
+                            <div className="explorer-legend-item"><span>Survey point (10m plot)</span><div className="obp-outline-legend"></div></div>
+                        </div>
+                    </div>
+                </div>
+                <div className="toggle-layers">
+                    <input type="checkbox" checked={hide} onChange={toggleLayers}/>
+                    <div className="checkbox-label">Hide map layers</div>
                 </div>
             </div>
+           
             <div className="explorer-body">
                 <div id="ground-cover" className={(selectedType=="ground-cover") ? "selected" : "idle"} onClick={(e)=>handleTypeChange(e)}>Herbaceous Coverage</div>
-                {(selectedType=="ground-cover") &&
-                    <div className="explorer-tool">
-                        <div className="toggle-layers">
-                                <div className="custom-checkbox">
-                                    <label className="control control--checkbox">
-                                        <input type="checkbox" checked={hide} onChange={toggleLayers}/>                        
-                                        <div className="control__indicator"></div>
-                                    </label>
-                                </div>
-                                <div className="checkbox-label">Hide map layers</div>
-                        </div>
-                        <div className="desc">{descriptions["ground-cover"]}<br></br></div>
-                        <PlantVis map={map} layers={rsa_layers["ground"].layers} label={"Percent of canopy coverage"}/>
-                    </div>
-                }
+                {selectedType=="ground-cover" && <div className="explorer-tool">
+                    <div className="desc">{descriptions["ground-cover"]}<br></br></div>
+                    <PlantVis map={map} layers={rsa_layers["ground"].layers} label={"Percent of canopy coverage"}/>
+                </div> }              
+                
                 <div id="woody-hect" className={(selectedType=="woody-hect") ? "selected" : "idle"} onClick={(e)=>handleTypeChange(e)}>Woody Stems Per Hectare</div>
-                {(selectedType=="woody-hect") &&
-                    <div className="explorer-tool">
-                        <div className="toggle-layers">
-                            <div className="custom-checkbox">
-                                <label className="control control--checkbox">
-                                    <input type="checkbox" checked={hide} onChange={toggleLayers}/>                        
-                                    <div className="control__indicator"></div>
-                                </label>
-                            </div>
-                            <div className="checkbox-label">Hide map layers</div>
-                        </div>
-                        <div className="desc">{descriptions["woody-hect"]}<br></br></div>
-                        <PlantVis map={map} layers={rsa_layers["woody"].layers} label={"Estimated woody stem count per hectare"}/>
-                    </div>
-                }
-                <div id="wetland-loc" className={(selectedType=="wetland-loc") ? "selected" : "idle"} onClick={(e)=>handleTypeChange(e)}>Wetland Plant Finder</div>
-                {(selectedType=="wetland-loc") &&
-                    <div className="explorer-tool" >
-                        <div className="toggle-layers">
-                            <div className="custom-checkbox">
-                                <label className="control control--checkbox">
-                                    <input type="checkbox" checked={hide} onChange={toggleLayers}/>                        
-                                    <div className="control__indicator"></div>
-                                </label>
-                            </div>
-                            <div className="checkbox-label">Hide map layers</div>
-                        </div>
-                        <div className="desc">{descriptions["wetland-loc"]}<br></br></div>
-                        <WetlandPlantFinder map={map}/>
-                    </div>
-                }
+                {selectedType=="woody-hect" && <div className="explorer-tool">
+                    <div className="desc">{descriptions["woody-hect"]}<br></br></div>
+                     <PlantVis map={map} layers={rsa_layers["woody"].layers} label={"Estimated woody stem count per hectare"}/>
+                </div>}
+
+                <div id="wetland-loc" className={(selectedType=="wetland-loc") ? "selected" : "idle"} onClick={(e)=>handleTypeChange(e)}>Wetland Plant Finder</div> 
+                {selectedType=="wetland-loc" &&  <div className="explorer-tool" >
+                    <div className="desc">{descriptions["wetland-loc"]}<br></br></div>
+                    <WetlandPlantFinder map={map}/>
+                </div>}
+                
                 <div id="woody-disp" className={(selectedType=="woody-disp") ? "selected" : "idle"} onClick={(e)=>handleTypeChange(e)}>Abundance Distributions</div>
-                {(selectedType=="woody-disp") &&
-                    <div className="explorer-tool" >
-                        <div className="toggle-layers">
-                            <div className="custom-checkbox">
-                                <label className="control control--checkbox">
-                                    <input type="checkbox" checked={hide} onChange={toggleLayers}/>                        
-                                    <div className="control__indicator"></div>
-                                </label>
-                            </div>
-                            <div className="checkbox-label">Hide map layers</div>
-                        </div>
-                        <div className="desc">{descriptions["woody-disp"]}<br></br></div>
-                        <SpeciesTable map={map} plantProfiles={plantProfiles}/>    
-                    </div>
-                }
-               
+                {selectedType=="woody-disp" && <div className="explorer-tool" >
+                    <div className="desc">{descriptions["woody-disp"]}<br></br></div>
+                    <SpeciesTable map={map} plantProfiles={plantProfiles}/> 
+                </div>}
             </div>
         </div>    
     )

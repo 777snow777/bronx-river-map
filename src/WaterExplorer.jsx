@@ -22,19 +22,8 @@ export const siteColors = {
     "East River": "#a3023b"
 }
 export default function WaterExplorer({map, appliedLayers}) {
-    const [expandAbout, setExpandAbout] = useState(false)
     const [hide, setHide] = useState(true)
 
-    function toggleAbout(){
-        let next = !expandAbout;
-        let indicator = document.getElementById("expand-about")
-        if (next){
-            indicator.innerHTML = "-"
-        }else{
-            indicator.innerHTML = "+"
-        }
-        setExpandAbout(next)
-    }
     function toggleLayers(){
         let next = !hide
         appliedLayers.forEach((layer)=>{
@@ -59,26 +48,12 @@ export default function WaterExplorer({map, appliedLayers}) {
         })
     },[])
 
-
     return(
         <div className="water-explorer">
-            <div className="explorer-heading">
-                <div className="data-description">
-                    <div className="explorer-meta" >
-                        <div className="explorer-meta-heading" style={{fontWeight: 800}}  onClick={toggleAbout}><span id="expand-about">+</span> About the data</div>
-                        <div className="explorer-meta-body" style={{display: (expandAbout == true) ? "block": "none"}}><p>The tools below showcase the results of water surveys conducted by Bronx River Alliance and Save the Sound between 2014 - 2025</p></div>
-                    </div>
-                </div>
-            </div>
             <div className="explorer-body">
                 <div className="explorer-tool">
-                <div className="toggle-layers">
-                        <div className="custom-checkbox">
-                            <label className="control control--checkbox">
-                                <input type="checkbox" checked={hide} onChange={toggleLayers}/>                        
-                                <div className="control__indicator"></div>
-                            </label>
-                        </div>
+                    <div className="toggle-layers">
+                        <input type="checkbox" checked={hide} onChange={toggleLayers}/>
                         <div className="checkbox-label">Hide map layers</div>
                     </div>
                     {water_layers.map((layer, index) =>(
