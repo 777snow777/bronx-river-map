@@ -117,7 +117,6 @@ a{
 .plant-list{
     font-size: 0.8em;
     width: 100%;
-    background-color: white;
     padding-top: 5%;
     padding-bottom: 5%;
 
@@ -644,8 +643,9 @@ label{
 }
 
 .indigenous{
+    padding: 1.5% 5%;
     font-size: 0.85em;
-    font-weight: 500;
+    font-weight: 300;
     line-height: 1em;
 }
 
@@ -776,11 +776,6 @@ label{
     border: 3px solid var(--map-featured-site);
     cursor: pointer;
 }
-
-.plant-list{
-    background-color: var(--map-background)
-}
-
 
 .plant-profile img{
     width: 70%;

@@ -33,7 +33,7 @@ export default function PlantProfile({map, selectedPlant, prevState, setRightPan
             </div>
             <div className="profile-content">
             {(selectedPlant.Indigenous_Names != "") &&
-                Object.values(selectedPlant.Indigenous_Names.split(",")).map((name, index)=>{
+                Object.values(selectedPlant.Indigenous_Names.split("/")).map((name, index)=>{
                     return <div className="indigenous" key={index}>{name}</div>
                 })
             }
