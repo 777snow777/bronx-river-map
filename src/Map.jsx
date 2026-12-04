@@ -42,7 +42,7 @@ let BASEMAPS = [
 ]
 let lpiFn = "lpi_observations.csv"
 let rsaFn = "full_site_summaries.csv"
-let POPUP_LAYERS = ['nyc-parks-wetlands', 'nac-wetlands', 'hydric-soils', 'practical-canopy', 'water-survey-sites', "1781-wetlands", "parks", "paved-marshland", "soil-potential", "ms4-locations", "cso-locations"] 
+let POPUP_LAYERS = ['nyc-parks-wetlands', 'nac-wetlands', 'hydric-soils', 'practical-canopy', "1781-wetlands", "parks", "paved-marshland", "water-survey-sites", "soil-potential", "ms4-locations", "cso-locations"] 
 
 function getColor(layer){
   let color = ""
@@ -426,8 +426,10 @@ export default function MapComponent({map, mapReady, setMapReady, mapLayers, set
                 ],
                 'circle-stroke-width': 1,
                 'circle-radius': 6,
-                "circle-opacity": 0.85,
-                "circle-stroke-color": "#068ebf"
+                "circle-opacity": 0,
+                "circle-stroke-color": "#068ebf",
+                "circle-stroke-opacity": 1
+
             },
             layout: {
               'visibility': 'none',

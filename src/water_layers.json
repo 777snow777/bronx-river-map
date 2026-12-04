@@ -1,81 +1,78 @@
-[
-        { 
-            "id": "enterococcus", 
-            "label": "Enterococcus Bacteria",
-            "data": "enterococcus_dates.geojson",
-            "symbolName":  "Enterococcus Bacteria (MPN/100 mL)",
-            "classField": "enterococcus",
-            "min": 0,
-            "max": 24196,
-            "locations": ["Muskrat Cove Outfall",  "McLean & Wakefield Aves", "Shoelace Park", "Burk Ave Bridge", "Mitsubishi Riverwalk", "River Park at 182nd St", "Starlight Park", "Concrete Plant Park", "Hunts Point Riverside Park", "Soundview Park - HP009 Outfall", "Soundview Park - Mouth of River" ],
-            "years": ["2014", "2015","2016","2017","2018", "2019", "2020", "2021","2022","2023", "2024", "2025"],
-            "description": "Enterococcus bacteria  is a genus of bacteria that indicates the presence of raw sewage in the river.",
-            "sourceName": "Project Water DROP",
-            "sourceURL": "https://bronxriver.org/restoration-access/restoring-the-ecology/project-water-drop",
-            "sourceDesc": "Project Water DROP (Detecting River Outfalls and Pollutants) is a citizen science initiative led by the Bronx River Alliance, measuring Enterococcus bacteria levels in the Bronx River."
-        },
-        { 
+[ 
+    {
+    "name": "Project Water DROP",
+    "projectID": "water-drop",
+    "projectURL": "https://bronxriver.org/restoration-access/restoring-the-ecology/project-water-drop",
+    "projectDesc": "Project Water DROP (Detecting River Outfalls and Pollutants) is a citizen science initiative led by the Bronx River Alliance, measuring Enterococcus bacteria levels in the Bronx River.",
+    "locations": ["Muskrat Cove Outfall",  "McLean & Wakefield Aves", "Shoelace Park", "Burk Ave Bridge", "Mitsubishi Riverwalk", "River Park at 182nd St", "Starlight Park", "Concrete Plant Park", "Hunts Point Riverside Park", "Soundview Park - HP009 Outfall", "Soundview Park - Mouth of River" ],
+    "years": ["2014", "2015","2016","2017","2018", "2019", "2020", "2021","2022","2023", "2024", "2025"],
+    "data": "enterococcus_dates.geojson",
+    "datasets":    
+        [{ 
+                "id": "enterococcus", 
+                "label": "Enterococcus Bacteria",
+                "symbolName":  "Enterococcus Bacteria (MPN/100 mL)",
+                "classField": "enterococcus",
+                "min": 0,
+                "max": 24196,
+                "range": [0, 300],
+                "unit": "MPN/100 mL",
+                "description": "Enterococcus bacteria  is a genus of bacteria that indicates the presence of raw sewage in the river."               
+            }]
+    },
+    {
+    "name": "Unified Water Study",
+    "projectID": "water-study",
+    "projectURL": "https://www.savethesound.org/about-us/projects/unified-water-study/",
+    "projectDesc": "Unified Water Study is a water project led by Save the Sound focused on building a standardized water monitoring protocol for the bays and harbos connected to the Long Island Sound. Data collected along the Bronx River was conducted in partnership with the Bronx River Alliance.",
+    "locations": ["Soundview Park South", "Soundview Park","Hunts Point", "Garrison Park", "Estuary", "East River"],
+    "years": ["2019", "2021","2022"],
+    "data": "water_survey.geojson",
+    "datasets":
+        [{ 
             "id": "water-do2", 
             "label": "Dissolved Oxygen",
-            "data": "water_survey.geojson",
             "symbolName":  "Dissolved Oxygen (mg/L)",
             "classField": "do2",
             "min": 0,
             "max": 9,
             "color": "#0b55bb",
-            "opacity": 0,
-            "locations": ["Soundview Park South", "Soundview Park","Hunts Point", "Garrison Park", "Estuary", "East River"],
-            "years": ["2019", "2021","2022"],
-            "description": "Dissolved oxygen is the amount of oxygen gas suspended in the water. It is necessary for aquatic life. Sewage pollution and rising water temperatures lowers the dissolved oxygen, destabiliszing aquatic ecosystems.",
-            "sourceName": "Unified Water Study",
-            "sourceURL": "https://www.savethesound.org/about-us/projects/unified-water-study/",
-            "sourceDesc": "Unified Water Study is a water project led by Save the Sound focused on building a standardized water monitoring protocol for the bays and harbos connected to the Long Island Sound. Data collected along the Bronx River was conducted in partnership with the Bronx River Alliance."
+            "range": [0, 15],
+            "unit": "mg/L",
+            "description": "Dissolved oxygen is the amount of oxygen gas suspended in the water. It is necessary for aquatic life. Sewage pollution and rising water temperatures lowers the dissolved oxygen, destabiliszing aquatic ecosystems."            
         },
         { 
             "id": "water-temp", 
             "label": "Water Temperature",
-            "data": "water_survey.geojson",
-            "symbolName":  "Water Temperature (C)",
+            "symbolName":  "Water Temperature (°C)",
             "classField": "temp",
             "min": 13,
             "max": 24,
-            "locations": ["Soundview Park South", "Soundview Park","Hunts Point", "Garrison Park", "Estuary", "East River"],
-            "years": ["2019", "2021","2022"],
-            "sourceName": "Unified Water Study",
-            "sourceURL": "https://www.savethesound.org/about-us/projects/unified-water-study/",
-            "sourceDesc": "Unified Water Study is a water project led by Save the Sound focused on building a standardized water monitoring protocol for the bays and harbos connected to the Long Island Sound. Data collected along the Bronx River was conducted in partnership with the Bronx River Alliance."
-
-        },
-        { 
-            "id": "water-turbidity", 
-            "label": "Water Turbidity",
-            "data": "water_survey.geojson",
-            "symbolName":  "Water Turbidity (NTU)",
-            "classField": "turbidity",
-            "min": -18420,
-            "max": 7834,
-            "locations": ["Soundview Park South", "Soundview Park","Hunts Point", "Garrison Park", "Estuary", "East River"],
-            "years": ["2019", "2021","2022"],
-            "description": "Turbidity is a measure of the suspended soils and sediments, which affect the transparency of the water. While turbidity is a natural feature of the river, higher turbidity - often triggered by flooding - means less light passes into the river, limiting the photosynthetic capacity of aquatic plants, and the visibility for local wildlife.",
-            "sourceName": "Unified Water Study",
-            "sourceURL": "https://www.savethesound.org/about-us/projects/unified-water-study/",
-            "sourceDesc": "Unified Water Study is a water project led by Save the Sound focused on building a standardized water monitoring protocol for the bays and harbos connected to the Long Island Sound. Data collected along the Bronx River was conducted in partnership with the Bronx River Alliance."
+            "range": [0, 25],
+            "unit": "°C"       
         },
         { 
             "id": "water-salinity",
             "label": "Water Salinity",
             "symbolName":  "Salinity (ppt)",
-            "data": "water_survey.geojson",
             "dynamicTime": true,
             "min": 12,
             "max": 27,
+            "range": [0, 30],
+            "unit": "ppt",
             "classField": "salinity",
-            "locations": ["Soundview Park South", "Soundview Park","Hunts Point", "Garrison Park", "Estuary", "East River"],
-            "years": ["2019", "2021","2022"],
-            "description": "Sewage and road salt runoff raises the salinity of the river. This can lower biodiversity by creating an ecosystem where only pollution and salt-tolerant species can thrive.",
-            "sourceName": "Unified Water Study",
-            "sourceURL": "https://www.savethesound.org/about-us/projects/unified-water-study/",
-            "sourceDesc": "Unified Water Study is a water project led by Save the Sound focused on building a standardized water monitoring protocol for the bays and harbos connected to the Long Island Sound. Data collected along the Bronx River was conducted in partnership with the Bronx River Alliance."
-        }
-
+            "description": "Sewage and road salt runoff raises the salinity of the river. This can lower biodiversity by creating an ecosystem where only pollution and salt-tolerant species can thrive."
+        },
+        { 
+            "id": "water-turbidity", 
+            "label": "Water Turbidity",
+            "symbolName":  "Water Turbidity (NTU)",
+            "classField": "turbidity",
+            "min": -18420,
+            "max": 7834,
+            "range": [0, 50],
+            "unit": "NTU",
+            "description": "Turbidity is a measure of the suspended soils and sediments, which affect the transparency of the water. While turbidity is a natural feature of the river, higher turbidity - often triggered by flooding - means less light passes into the river, limiting the photosynthetic capacity of aquatic plants, and the visibility for local wildlife."
+        }]
+    }
 ]

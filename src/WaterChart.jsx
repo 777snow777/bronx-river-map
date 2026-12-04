@@ -15,7 +15,6 @@ export default function WaterChart({sites, datasets, timeline, layer}){
             })
           )
         ).sort((a, b) => a - b);
-
         const stackedSeries = selected.map((ds) => {
             let filtered = ds.points
             if (timeline != "all"){
@@ -40,7 +39,7 @@ export default function WaterChart({sites, datasets, timeline, layer}){
           xValues: dates.map((ts) => new Date(ts)),
           series: stackedSeries,
         };
-      }, [timeline, sites]);
+      }, [timeline, sites, datasets]);
     return (
         <>
         {series && <div className="chart-water" style={{width: "100%"}}>

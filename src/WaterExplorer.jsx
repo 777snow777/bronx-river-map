@@ -1,7 +1,8 @@
 import "./panelcontainer.css";
 import React, {useEffect, useState} from 'react';
-import water_layers from "./water_layers.json"
+import waterProjects from "./water_layers.json"
 import WaterVis from "./WaterVis";
+import DynamicTimeLayer from "./DynamicTimeLayer";
 export const siteColors = {
     "Muskrat Cove Outfall": "#EE2B2B", 
     "McLean & Wakefield Aves": "#EEB42B",  
@@ -23,6 +24,29 @@ export const siteColors = {
 }
 export default function WaterExplorer({map, appliedLayers}) {
     const [hide, setHide] = useState(true)
+    const [selectedProject, setSelectedProject] = useState(waterProjects[0])
+    const [showMetadata, setShowMetadata] = useState(false)
+    const [showSiteList, setShowSiteList] = useState(true)
+    const [sites, setSites] = useState([selectedProject.locations[0]])
+    const [selectedTimeline, setSelectedTimeline] = useState("all")
+    const [projectData, setProjectData] = useState(null)
+    async function loadProjectData(project) {
+        const response = await fetch(project.data);
+        const geojson = await response.json(); 
+        const parsedData = geojson.features.map((feature, index) => ({
+          id: feature.id || index,
+          site: feature.properties['Site Name'],
+          date: feature.properties.Date,
+          lng: feature.geometry.coordinates[0],
+          lat: feature.geometry.coordinates[1],
+          measurements: feature.properties
+        })).sort((a, b)=>{return new Date(a.date) - new Date(b.date)});
+        setProjectData(parsedData)
+        setSites(project.locations)
+        if (!project.years.includes(selectedTimeline)){
+            setSelectedTimeline("all")
+        }
+    }
 
     function toggleLayers(){
         let next = !hide
@@ -37,9 +61,12 @@ export default function WaterExplorer({map, appliedLayers}) {
             map.setLayoutProperty(layer.id, 'visibility', "none") //Checked = Hide layers
         })  
         map.setLayoutProperty("water-survey-sites", 'visibility', 'visible')
+        map.setPaintProperty("water-survey-sites", "circle-stroke-opacity",[ "case", ["in", ["get", "Site Name"], ["literal", selectedProject.locations]], 1, 0])
+        loadProjectData(waterProjects[0])
 
         return (()=>{
-            map.setLayoutProperty("water-survey-sites", 'visibility', 'none')
+            map.setPaintProperty("water-survey-sites", 'circle-opacity', '0')
+            map.setPaintProperty("water-survey-sites", 'circle-stroke-opacity', 0)
             if (hide){
                 appliedLayers.filter((l) => l.id != "boundary").forEach((layer)=>{
                     map.setLayoutProperty(layer.id, 'visibility', "visible")
@@ -47,6 +74,53 @@ export default function WaterExplorer({map, appliedLayers}) {
             }
         })
     },[])
+
+    function handleProjectChange(event){
+        let selectedProjName = event.target.value
+        let next = waterProjects.find((proj)=>proj.name == selectedProjName)
+        console.log(selectedProject.projectID)
+        if (map.getLayer(selectedProject.projectID)){
+            map.setPaintProperty(selectedProject.projectID, "circle-opacity", 0)
+        }
+        setSelectedProject(next)
+        map.setPaintProperty("water-survey-sites", "circle-stroke-opacity",[ "case", ["in", ["get", "Site Name"], ["literal", next.locations]], 1, 0])
+        loadProjectData(next)
+    }
+
+    function highlightName(name){
+        map.setPaintProperty("water-survey-sites", "circle-color","#e6e600")
+        map.setPaintProperty("water-survey-sites", "circle-opacity",['case', ['==', ['get', "Site Name"], name], 1, 0]
+        )
+    }
+
+    function removeHighlightName(){
+        map.setPaintProperty("water-survey-sites", "circle-opacity", 0)
+    }
+
+    function toggleSitesList(){
+        let next = !showSiteList
+        setShowSiteList(next)
+    }
+
+    function selectTimeline(e){
+        setSelectedTimeline(e.target.value)
+    }
+
+    function selectAllSites(e){
+        setSites(layer.locations)
+    }
+
+    function updateSelectedSites(e){
+        let selectedSite = e.target.name
+        setSites((prevSites) => {
+            if (prevSites.includes(selectedSite)) {
+                return prevSites.filter((s) => s !== selectedSite);
+            } else {
+                return [...prevSites, selectedSite];
+            }
+        });
+    }
+    
 
     return(
         <div className="water-explorer">
@@ -56,12 +130,59 @@ export default function WaterExplorer({map, appliedLayers}) {
                         <input type="checkbox" checked={hide} onChange={toggleLayers}/>
                         <div className="checkbox-label">Hide map layers</div>
                     </div>
-                    {water_layers.map((layer, index) =>(
-                        <WaterVis key={index} map={map} layer={layer} />
-                    ))}                   
-                    
+                    <div className="project-option">
+                        <div className="filter-heading">Project</div>
+                        <select className="water-project" name="waterProject" value={selectedProject.name} onChange={handleProjectChange}>
+                            {waterProjects.map((project, index) =>(
+                                <option key={index} value={project.name}>{project.name}</option>
+                            ))}                   
+                        </select>
+                    </div>
+                    <div className="water-heading">
+                        <div className="water-title">{selectedProject.name}</div>
+                        <button className="toggle-info" aria-label="More info" onClick={()=>setShowMetadata(!showMetadata)}>
+                        ℹ
+                        </button>
+                    </div>
+                    {showMetadata && <div className="water-meta">
+                        {selectedProject.projectDesc && <div className="water-desc">{selectedProject.projectDesc}</div>}
+                        <div style={{fontWeight: 700}}><a href={selectedProject.projectURL}>Source Data</a></div>
+                    </div>}
+                    <div className="water-ctrls">                        
+                        <div className="filter-heading">Timeline</div>
+                        <select className="select-timeline" value={selectedTimeline} onChange={selectTimeline}>
+                            <option value="all">All survey years</option>
+                            {selectedProject.years.map((year, index)=>(
+                                <option key={index} value={year}>{year}</option>
+                            ))}
+                        </select>
+                        <div className="water-sites-list">
+                            <div className="filter-heading">Survey Sites (North to South):</div>
+                            {showSiteList ?
+                                <div className="toggle-site-list" onClick={toggleSitesList}>-</div>
+                                :
+                                <div className="toggle-site-list" onClick={toggleSitesList}>+</div>
+                            }
+                        </div>
+                        {sites && <div className="sites" style={{display: showSiteList ? "block" : "none"}}>
+                        <div className="select-all-sites" onClick={selectAllSites}> Select All</div> 
+                        {selectedProject.locations.map((site, index)=>(
+                        <div className="select-site" key={index} onMouseEnter={()=>highlightName(site)} onMouseLeave={()=>removeHighlightName(site)}>
+                            <div>
+                                <input type="checkbox" checked={sites.includes(site)} name={site} onChange={updateSelectedSites}/>
+                                <span>{site}</span>
+                            </div>
+                            <div className={"circle-legend"} style={{background: siteColors[site]}}></div>
+                        </div>
+                    ))}
+                    </div>
+                    }  
                 </div>
-                 
+                {projectData && selectedProject.datasets.map((layer, index) =>(
+                        <WaterVis key={index} map={map} layer={layer} sites={sites} selectedTimeline={selectedTimeline} projectData={projectData}/>
+                    ))} 
+                </div>
+                {projectData && <DynamicTimeLayer map={map} project={selectedProject} projectData={projectData}/>}
             </div>
         </div>    
     )

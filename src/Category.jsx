@@ -1,6 +1,6 @@
 import "./panelcontainer.css";
 import ToggleLayer from "./ToggleLayer";
-import ToggleDynamicLayer from "./ToggleDynamicLayer";
+import ToggleDynamicLayer from "./DynamicTimeLayer";
 import React, { useState, useEffect } from 'react';
 let dynamicTimeLayers = []
 export default function ToggleCategory({category, map, appliedLayers, setAppliedLayers}) {

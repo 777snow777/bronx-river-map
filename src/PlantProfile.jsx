@@ -74,7 +74,6 @@ export default function PlantProfile({map, selectedPlant, prevState, setRightPan
                     <div className="profile-info">{selectedPlant.Management_strategies}</div>
                 </div>
             }
-            {console.log(selectedPlant.References)}
             {(selectedPlant.References != "") &&
                 <div className="profile-field">
                     <div className="profile-heading">References</div>

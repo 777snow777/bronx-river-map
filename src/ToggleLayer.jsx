@@ -1,7 +1,7 @@
 import "./panelcontainer.css";
 import { renderLayer } from "./Map";
 import React, { useState, useEffect } from 'react';
-let POPUP_LAYERS = ['nyc-parks-wetlands', 'nac-wetlands', 'hydric-soils', 'practical-canopy', 'water-survey-sites', "1781-wetlands", "parks", "paved-marshland", "soil-potential", "ms4-locations", "cso-locations"] 
+let POPUP_LAYERS = ['nyc-parks-wetlands', 'nac-wetlands', 'hydric-soils', 'practical-canopy', "1781-wetlands", "parks", "paved-marshland", "soil-potential", "ms4-locations", "cso-locations"] 
 
 function highlightLayer(e, map, layer, value="all"){
   if (value == "all"){
@@ -40,7 +40,7 @@ export function renderLayerColor(map, layer, showDesc){
         Object.entries(layer.classifications).map(([key, value]) => (
           <div className="layer-class" key={key} onMouseEnter={(e)=>highlightLayer(e, map, layer, key)} onMouseLeave={(e)=>removeHighlight(e, map, layer, key)}>
             <div className={layer.type+"-color"} style={{backgroundColor: value.color}}></div>
-            <div class="layer-text">
+            <div className="layer-text">
                 <div>{key}</div>
                 {value.description && showDesc && 
                   <div className="class-desc">
