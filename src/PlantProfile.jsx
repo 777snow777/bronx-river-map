@@ -34,7 +34,7 @@ export default function PlantProfile({map, selectedPlant, prevState, setRightPan
             <div className="profile-content">
             {(selectedPlant.Indigenous_Names != "") &&
                 Object.values(selectedPlant.Indigenous_Names.split("/")).map((name, index)=>{
-                    return <div className="indigenous" key={index}>{name}</div>
+                    return <div className="indigenous" key={index}><div className="language">{name.split("-")[0]}</div><span className="indigenous-name">{name.split("-")[1]}</span></div>
                 })
             }
             <img src={selectedPlant.Images}/>

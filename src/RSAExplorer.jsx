@@ -8,7 +8,7 @@ let descriptions ={
     "ground-cover": "Highlights the percent of herbaceous canopy coverage at each site site that is native or invasive. Darker shading indicates the plant group covers higher percent of the canopy.",
     "woody-hect": "Highlights the estimated count of native or invasive woody plants per hectare across different canopy tiers, based on the observed species at each site. Darker shading indicates a higher volume of plants from the selected group.",
     "woody-disp": "Highlights the overall most commonly observed species among the surveyed ecosystems. \n\n Select a species to see its occurrence throughout the watershed. Woody species occurrence is determined by the species' percent of total stems per site. Herbaceous species occurrence is determined by the percentage of canopy covered by the species per site.",
-    "wetland-loc": "Highlights species within the surveyed ecosystems that are known to frequently occur in wetlands. Due to the fragmentation of weltands in the waterhsed, these wetland plants often make up a very small percentage of the surveyed ecosystem. Use this tool to locate these areas where wetland plants exist. \n\n Select a species to see the ecosystems where it was observed."
+    "wetland-loc": "Highlights herbaceous species within the surveyed ecosystems that are known to frequently occur in wetlands. Due to the fragmentation of wetlands in the watershed, these wetland plants often make up a very small percentage of the surveyed ecosystem. Use this tool to locate these areas where wetland plants exist. \n\n Select a species to see the ecosystems where it was observed."
 }
 
 export default function RsaExplorer({map, appliedLayers, plantProfiles}) {

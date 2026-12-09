@@ -1,36 +1,37 @@
-import React, {useEffect, useState } from 'react';
-import LpiSiteFeature from './LpiSiteFeature';
-import RsaSiteFeature from './RsaSiteFeature';
+import React, {useState } from 'react';
 import PlantProfiles from './PlantProfiles';
 import PlantProfile from './PlantProfile';
-import FeaturedSite from './FeaturedSite';
 import "./panelcontainer.css";
-
-export default function RightPanel({rightPanelState, setRightPanelState, map, plantProfiles, selectedPlant, setSelectedPlant, selectedIdRef}) {
+import Glossary from './Glossary';
+import SiteProfiles from './SiteProfiles';
+import SiteProfile from './SiteProfile';
+export default function RightPanel({rightPanelState, setRightPanelState, map, plantProfiles, selectedPlant, setSelectedPlant}) {
     const [prevState, setPrevState] = useState("plant-profiles")
+    const [siteProfileData, setSiteProfileData] = useState(null)
     function selectPanelView(state){
         switch (state) {
             case "plant-profiles":
                 return (<PlantProfiles map={map} plantProfiles={plantProfiles} setSelectedPlant={setSelectedPlant} setPrevState={setPrevState}/>)
             case "plant-profile":
                 return (<PlantProfile map={map} setRightPanelState={setRightPanelState} plantProfiles={plantProfiles} selectedPlant={selectedPlant} prevState={prevState}/>)
-            // case "featured-site":
-            //     return (<FeaturedSite map={map} siteData={siteData} setSelectedPlant={setSelectedPlant} plantProfiles={plantProfiles} setPrevState={setPrevState}/>)    
+            case "glossary":
+                return (<Glossary />)
+            case "site-profiles":
+                return (<SiteProfiles map={map} setRightPanelState={setRightPanelState} setSiteProfileData={setSiteProfileData} rightPanelState={rightPanelState}/>)
+            case "site-profile":
+                return (<SiteProfile siteProfileData={siteProfileData} setRightPanelState={setRightPanelState} map={map}/>)
             default:
                 return 
         }
-    }
-
-    const changeRightState = (e, val) =>{
-        setRightPanelState(x)
     }
     
     return (
         <div className="right-panel">   
             <div className="top-header"> 
-                <div className={((rightPanelState=="plant-profiles") || (rightPanelState=="plant-profile")) ? "selected-tab" : "idle-tab"} onClick={(e)=>changeRightState("plant-profiles")}>Plant Profiles</div>
-                <div className={(rightPanelState=="glossary") ? "selected-tab" : "idle-tab"}  onClick={(e)=>changeRightState(e, "plant-profiles")}>Glossary</div>
-                <div className={(rightPanelState=="about") ? "selected-tab" : "idle-tab"}  onClick={(e)=>changeRightState("plant-profiles")}>About</div>
+                <div className={((rightPanelState=="plant-profiles") || (rightPanelState=="plant-profile")) ? "selected-tab" : "idle-tab"} onClick={(e)=>setRightPanelState("plant-profiles")}>Plant Profiles</div>
+                <div className={((rightPanelState=="site-profiles") || (rightPanelState=="site-profile"))  ? "selected-tab" : "idle-tab"} onClick={(e)=>setRightPanelState("site-profiles")}>Site Profiles</div>
+                <div className={(rightPanelState=="glossary") ? "selected-tab" : "idle-tab"}  onClick={(e)=>setRightPanelState("glossary")}>Glossary</div>
+                <div className={(rightPanelState=="about") ? "selected-tab" : "idle-tab"}  onClick={(e)=>setRightPanelState("plant-profiles")}>About</div>
             </div> 
             <div className="right-body">
                 {selectPanelView(rightPanelState)}

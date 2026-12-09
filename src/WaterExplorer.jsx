@@ -57,7 +57,7 @@ export default function WaterExplorer({map, appliedLayers}) {
     }
 
     useEffect(()=>{
-        appliedLayers.filter((l) => l.id != "boundary").forEach((layer)=>{
+        appliedLayers.filter((l) => (l.id != "boundary") && (l.id != "cso-locations")).forEach((layer)=>{
             map.setLayoutProperty(layer.id, 'visibility', "none") //Checked = Hide layers
         })  
         map.setLayoutProperty("water-survey-sites", 'visibility', 'visible')

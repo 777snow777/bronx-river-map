@@ -4,7 +4,8 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-  base: '/bronx-river-map/',
+  base: process.env.NETLIFY ? '/' : '/bronx-river-map/',
+  // base: '/bronx-river-map/',
   server: {
     proxy: {
       '/google-api': {

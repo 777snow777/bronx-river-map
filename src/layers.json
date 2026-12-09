@@ -12,18 +12,18 @@
                 "symbology": "multi", 
                 "classifications": {
                     "Brackish": {
-                        "color": "#a49cff"                    
+                        "color": "#87a800"                    
                     },
                     "Freshwater": {
-                        "color": "#e38664"
+                        "color": "#44a1d4"
                     }
                 },
                 "visibility": "visible",
                 "level": "lower",
                 "metadata": {
-                    "layerName": "Bronx River Watershed",
-                    "sourceName": "",
-                    "sourceURL": "",
+                    "layerName": "Bronx River Watershed (NYC city limits)",
+                    "sourceName": "USGS National Hydrography Maps",
+                    "sourceURL": "https://prd-tnm.s3.amazonaws.com/index.html?prefix=StagedProducts/Hydrography/WBD/HU2/Shape/",
                     "sourceDesc": "" ,
                     "fields": ["Subregion"]
                 }
@@ -45,7 +45,7 @@
                 "visibility": "visible",
                 "level": "lower",
                 "metadata": {
-                    "layerName": "Bodies of water",
+                    "layerName": "Bodies of Water",
                     "sourceName": "NYC Planimetric Datalower: Hydrography",
                     "sourceURL": "https://data.cityofnewyork.us/Environment/NYC-Planimetric-Datalower-Hydrography/pjs3-c3z5/about_data",
                     "sourceDesc": "Locations of hydrography features in NYC maintained by the NYC Office of Technology and Innovation." ,
@@ -76,6 +76,36 @@
                     "sourceURL": "https://data.cityofnewyork.us/City-Government/DEP-s-Citywide-Parcel-lowerd-Impervious-Area-GIS-St/uex9-rfq8/about_data",
                     "sourceDesc": "This data layer was produced by using satellite imagery to verify 2020 land cover data produced by the Department of Environmental Protection.",
                     "sourceName": "DEP's Citywide Parcel-lowerd Impervious Area GIS Study"
+                }
+            },
+            {
+                "id": "city-owned", 
+                "data": "city_owned.geojson",
+                "type": "fill",
+                "symbology": "multi", 
+                "classField": "Ownership",
+                "classifications":{
+                    "City-owned": {
+                        "color": "#fabf78"
+                    }, 
+                    "Mixed ownership": {
+                        "color": "#fa8e3c"
+                    },
+                    "Private ownership": {
+                        "color": "#ed3300"
+                    },
+                    "Other/public authority": {
+                        "color": "#fce6cc"
+                    }
+                },
+                "opacity": 0.85,
+                "visibility": "none",
+                "level": "lower",
+                "metadata": {
+                    "layerName": "City Owned and Leased Properties",
+                    "sourceURL": "https://data.cityofnewyork.us/City-Government/City-Owned-and-Leased-Property-COLP-/fn4k-qyk2/about_data",
+                    "sourceName": "City Owned and Leased Properties (COLP)",
+                    "sourceDesc": "Data published by the NYC Department of City Planning covering the location and usage of all city-owned and leased properties"
                 }
             },
             { 
@@ -112,42 +142,6 @@
                     "sourceURL": "https://data.cityofnewyork.us/City-Government/upperobathymetric-LiDAR-Data-2017-/7sc8-jtbz/about_data",
                     "sourceName": "Topobathymetric LiDAR Data (2017)",
                     "sourceDesc": "Topobathymetric data collected between 5/03/2017 and 5/17/2017 by the NYC Office of Technology and Innovation (OTI)."
-                }
-            },
-            {
-                "id": "nybg", 
-                "data": "nybg.geojson",
-                "type": "line",
-                "symbology": "single", 
-                "symbolName": "NYBG boundary",
-                "color": "#c4b102",
-                "opacity": 1,
-                "width": 1.5,
-                "visibility": "none",
-                "level": "upper",
-                "metadata": {
-                    "layerName": "New York Botanical Garden",
-                    "sourceURL": "",
-                    "sourceName": "",
-                    "sourceDesc": ""
-                }
-            },
-            {
-                "id": "bx-zoo", 
-                "data": "zoo.geojson",
-                "type": "line",
-                "symbology": "single", 
-                "symbolName": "Bronx Zoo boundary",
-                "color": "#8f4aff",
-                "opacity": 1,
-                "width": 1.5,
-                "visibility": "none",
-                "level": "upper",
-                "metadata": {
-                    "layerName": "Bronx Zoo",
-                    "sourceURL": "",
-                    "sourceName": "",
-                    "sourceDesc": ""
                 }
             }
         ]
@@ -222,6 +216,24 @@
                 "name": "Ecological Covertype",
                 "fields": ["Wetland type"]
             }
+        },
+        { 
+            "id": "potential-topo", 
+            "data": "lowlands.geojson",
+            "symbology": "single", 
+            "type": "fill",
+            "opacity": 0.75,
+            "visibility": "none",
+            "level": "top",
+            "symbolName": "Lowland",
+            "color": "#006275",
+            "metadata": {
+                "layerName":  "Lowlands",
+                "description": "Wetlands often form in lowlands, as water flows to the lowest points of a landscape.",
+                "sourceURL": "https://data.cityofnewyork.us/City-Government/upperobathymetric-LiDAR-Data-2017-/7sc8-jtbz/about_data",
+                "sourceName": "Topobathymetric LiDAR Data (2017)",
+                "sourceDesc": "This layer was generated based on the lowest contour level, using a 10ft contouring of 2017 Topobathymetric Lidar data of NYC."
+            }
         }
     ]
   },
@@ -239,7 +251,7 @@
         "level": "upper",
         "metadata": {
             "layerName": "Hydric soils",
-            "description": "Hydric soils are soils one of three essential characteristics of wetlands. These soils are formed under conditions of saturation, flooding, or ponding long enough to develop anaerobic conditions in the upper part of the soil profile.",
+            "description": "Hydric soils are one of three essential characteristics of wetlands. These soils are formed under conditions of saturation, flooding, or ponding long enough to develop anaerobic conditions in the upper part of the soil profile.",
             "sourceName": "Soil Survey of Bronx River Watershed, Bronx, New York",
             "sourceDesc": "The hydric soils in this layer are identified in the 2006 Soil Survey of the Bronx River Watershed. Fieldwork and soil characterization for this survey was conducted soil scientists with the United States Department of Agriculture-Natural Resources Conservation Service, the NYC Soil and Water Conservation District and Cornell University Agricultural Experimental Station.",
             "sourceURL": "https://www.soilandwater.nyc/files/e52c99988/bronx_river_soil_survey_report.pdf",
@@ -305,13 +317,13 @@
                 "id": "ms4-locations", 
                 "data": "ms4_locations.geojson",
                 "type": "circle",
-                "radius": 5,
+                "radius": 4,
                 "strokeWidth": 0.5,
-                "strokeColor": "#000000",
+                "strokeColor": "#FF0000",
                 "strokeOpacity": 1,
                 "symbology": "single",  
                 "opacity": 1,
-                "color": "#de0270",
+                "color": "#fac58c",
                 "symbolName":  "MS4 outfall",
                 "visibility": "visible",
                 "level": "upper",
@@ -328,14 +340,14 @@
                 "id": "cso-locations", 
                 "data": "cso_locations.geojson",
                 "type": "circle",
-                "radius": 5,
+                "radius": 4,
                 "strokeWidth": 0.5,
-                "strokeColor": "#000000",
+                "strokeColor": "#FF0000",
                 "strokeOpacity": 1,
                 "symbology": "single",  
                 "opacity": 1,
                 "classField": "Waterbody",
-                "color": "#ff8a03",
+                "color": "#ba0270",
                 "symbolName":  "Combined Sewer Sewage Overflow outfall",
                 "visibility": "visible",
                 "level": "upper",

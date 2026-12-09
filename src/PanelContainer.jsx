@@ -68,7 +68,7 @@ export default function PanelContainer({mapLayers}) {
                 <div className="loader"></div> 
             </div>
         }
-            <MapComponent map={map} mapReady={mapReady} leftStateRef={leftStateRef} setMapReady={setMapReady} mapLayers={mapLayers} setMap={setMapInstance} selectedIdRef={selectedIdRef} setSiteData={setSiteData} setRightPanelState={setRightPanelState}/>
+            <MapComponent map={map} mapReady={mapReady} leftStateRef={leftStateRef} setMapReady={setMapReady} mapLayers={mapLayers} setMap={setMapInstance} selectedIdRef={selectedIdRef} setSiteData={setSiteData} setRightPanelState={setRightPanelState} rightPanelState={rightPanelState}/>
         </div>
         
     ) 

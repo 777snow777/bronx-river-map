@@ -56,14 +56,14 @@ export function renderLayerColor(map, layer, showDesc){
         <div className="layer-gradient" key={layer.id+"-color"}>
           <div className="gradient-color"  style={{background:`linear-gradient(to bottom, ${layer.colorRange[1]}, ${layer.colorRange[0]})`}}></div>
           <div className="gradient-scale"><div>{layer.classRange[1]}%</div><div>{layer.classRange[0]}%</div></div>
-          <div>{layer.symbolName}</div>
+          <div className="layer-text">{layer.symbolName}</div>
         </div>
       )
     default:
       return (
         <div className="layer-single" key={layer.id+"-color"} onMouseEnter={(e)=>highlightLayer(e, map, layer)} onMouseLeave={(e)=>removeHighlight(e, map, layer)}>
           <div className={layer.type+"-color"} style={{background: layer.color}}></div>
-          <div>{layer.symbolName}</div>
+          <div className="layer-text">{layer.symbolName}</div>
         </div>
       )
 

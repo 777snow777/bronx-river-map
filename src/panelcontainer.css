@@ -160,13 +160,17 @@ a{
     white-space: nowrap;
     overflow: hidden;   
 }
-.plant-list{
+.plant-list, .site-list{
     font-size: 0.8em;
     width: 100%;
-    padding-top: 5%;
     padding-bottom: 5%;
-
+    box-sizing: border-box;
 }
+
+.plant-list{
+    padding-top: 5%;
+}
+
 .section-heading, .chart-heading{
     margin-block-end: 0;
     padding: 0;
@@ -199,16 +203,19 @@ a{
     font-size: 1.1em;
 }
 
-.list-plant, .site-list-item{
+.list-plant, .site-list-item, .list-site{
     text-align: left;
     font-size: 1.1em;
     color: var(--map-featured-site);
     line-height: 1em;
 }
-.list-plant:hover, .site-list-item:hover{
+.list-plant:hover, .site-list-item:hover, .list-site:hover{
     text-decoration: underline;
     color: var(--map-color);
     cursor: pointer;
+}
+.list-site{
+    margin-bottom: 4%;
 }
 
 .canopy-plants{
@@ -285,8 +292,14 @@ input[type=radio] {
     background-color: var(--map-background);
 }
 
+
 .site-name{
-    padding: 3%;
+    position: absolute;
+    left: 30px;
+    align-items: center;
+    height: 100%;
+    display: flex;
+    padding: 3% 5%;
     box-sizing: border-box;
 }
 
@@ -352,6 +365,8 @@ input[type=radio] {
     position: absolute;
     left: 0;
     top: 25%;
+    width: 30px;
+    height: 30px;
     background-color: white;
     color: var(--map-color-bright);
     font-weight: 400;
@@ -689,10 +704,16 @@ label{
 }
 
 .indigenous{
-    padding: 1.5% 5%;
+    padding: 1.5% 5% 3%;
     font-size: 0.85em;
     font-weight: 300;
     line-height: 1em;
+}
+
+
+.language{
+    font-weight: 600;
+    border-bottom: 0.5px solid var(--map-featured-site);
 }
 
 .plant-label{
@@ -1033,11 +1054,13 @@ label{
     align-items: start;
     font-size: 0.7rem;
     line-height: 1;
+    margin-bottom: 1%;
     box-sizing: border-box;
 }
 
 .layer-text{
     width: 85%;
+    margin: 1%;
     text-align: left;
 }
 
@@ -1155,6 +1178,7 @@ label{
 .line-color{
     height: 2px;
     width: 35px;
+    margin: 2%;
 }
 
 .gradient-color{
@@ -1205,8 +1229,8 @@ label{
     justify-content: start;
     align-items: center;
     width: 100%;
-    margin-bottom: 2%;
-    height: 30px;
+    height: fit-content;
+    min-height: 30px;
 }
 
 .category-heading:hover{
@@ -1220,11 +1244,10 @@ font-weight: 800;
 
 .data-category{
     border: 0.5px solid black;
-    padding-bottom: 3%;
     background-color: white;
     font-size: 0.9em;
     margin: 0 4% 5%;
-    border-radius: 10px;
+    border-radius: 10px 10px 0 0;
     width: 92%;
     box-sizing: border-box;
 }
@@ -1379,6 +1402,18 @@ font-weight: 800;
     left: 0;
     background: #dbdbdb;
     border: 1px solid var(--map-accent-dark);
+}
+
+.data-category .custom-checkbox{
+    height: 30px;
+}
+
+.data-category .custom-checkbox .control__indicator{
+    top: 8px;
+}
+
+.data-layer .custom-checkbox .control__indicator{
+    top: 0;
 }
 
 .category-heading .control__indicator{
@@ -1776,4 +1811,98 @@ font-weight: 800;
 
 .canopy-list-container .rsa-ctrls{
     border-radius: 15px 15px 0 0;
+}
+
+.glossary{
+    padding: 3%;
+    background-color: var(--map-accent-transp);
+}
+
+.glossary-item{
+    text-align: left;
+    font-size: 0.9em;
+    margin-bottom: 7%;
+    line-height: 1.2em;
+}
+
+.glossary-term{
+    display: flex;
+    justify-content: space-between;
+    color: var(--map-color-bright);
+    font-weight: 300;
+    padding: 0 1%;
+    border-bottom: 0.5px solid #668d00;
+    box-shadow: 0px 0px 5px 1px #b676005c;
+}
+
+.glossary-term:hover{
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.glossary-definition{
+    font-size: 0.9em;
+    color: rgb(53, 53, 53);
+}
+
+.plant-popup{
+    color: black;
+    text-align: left;
+    font-size: 0.85em;
+    line-height: 1.2em;
+}
+
+.site-profile{
+    background-color: var(--map-accent-transp);
+}
+.site-category{
+    text-align: left;
+    margin-bottom: 3%;
+    line-height: 1.1em;
+    padding: 2%;
+}
+
+.site-category-title{
+    color: var(--map-color-bright);
+    font-size: 0.9em;
+    border-bottom: 1px solid rgb(193, 35, 0);
+}
+
+.site-category-desc{
+    font-size: 0.8em;
+}
+
+.survey-point{
+    display: inline-block;
+    height: 10px;
+    width: 10px;
+    min-width: 10px;
+    background-color: #000533;
+    border-radius: 10px;
+    margin: 0 2%;
+
+}
+.survey-point-instr{
+    display: flex;
+    justify-content: space-between;
+}
+
+.survey-point-instr .toggle-info{
+    background-color: white;
+}
+
+.survey-point-instr-wrapper{
+    background-color: var(--map-accent-light);
+    font-size: 0.8em;
+    padding: 4% 5%;
+    margin-bottom: 5%;
+    line-height: 1em;
+    text-align: left;
+    border: 1.5px solid var(--map-color);
+}
+
+.more-info{
+    font-size: 0.9em;
+    color: rgb(5, 41, 17);
+    font-weight: #000533;
 }

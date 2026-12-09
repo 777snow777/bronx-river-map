@@ -7,14 +7,14 @@ import BasemapDropdown from './BasemapDropdown';
 import { siteColors } from './WaterExplorer';
 import sites from "./sites.json"
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
-import 'maplibre-gl/dist/maplibre-gl.css';
-
+import { survey_plants } from "./survey_plants";
+import { plant_info } from '../public/lpi_plants';
+import { classColors } from './RsaSpecies';
 maplibregl.setWorkerUrl(workerUrl);
-let MAP_KEY = "DrPBTalyPfijs88s2rGB"
 let BASEMAPS = [
   {label: 'Light', value: 'basemap.json'},
   {label: 'Dark', value: 'https://tiles.openfreemap.org/styles/dark'},
-    {
+  {
     label: 'Satellite',
     value: {
       version: 8,
@@ -42,7 +42,7 @@ let BASEMAPS = [
 ]
 let lpiFn = "lpi_observations.csv"
 let rsaFn = "full_site_summaries.csv"
-let POPUP_LAYERS = ['nyc-parks-wetlands', 'nac-wetlands', 'hydric-soils', 'practical-canopy', "1781-wetlands", "parks", "paved-marshland", "water-survey-sites", "soil-potential", "ms4-locations", "cso-locations"] 
+let POPUP_LAYERS = ['nyc-parks-wetlands', "survey-loc",'nac-wetlands', 'hydric-soils', 'practical-canopy', "1781-wetlands", "parks", "paved-marshland", "water-survey-sites", "soil-potential", "ms4-locations", "cso-locations", "ms4-drainage-area", "cso-drainage", "1891-wetlands"] 
 
 function getColor(layer){
   let color = ""
@@ -129,7 +129,7 @@ export function renderLayer(layer, map){
   }
 }
 
-export default function MapComponent({map, mapReady, setMapReady, mapLayers, setMap, setRightPanelState, setSiteData, selectedIdRef}) {
+export default function MapComponent({map, mapReady, setMapReady, mapLayers, setMap, setRightPanelState,rightPanelState, setSiteData, selectedIdRef}) {
   const baseIdsRef = useRef({
     sources: new Set(),
     layers: new Set(),
@@ -440,10 +440,27 @@ export default function MapComponent({map, mapReady, setMapReady, mapLayers, set
                 "fields": []
             }
         })
+        map.current.addSource("survey-loc-src",{
+            type: 'geojson',
+            data: 'survey_loc.geojson'
+        });
+        map.current.addLayer({
+            'id': "survey-loc",
+            'type': 'circle',
+            'source': 'survey-loc-src',
+            filter: ['literal', false], //hide all layers until selected
+            paint: {
+                'circle-stroke-color': "#000533",
+                "circle-stroke-width": 1,
+                'circle-color': "#000533",
+                "circle-radius": 4,
+                "circle-opacity": 1,
+            }
+        })
 
-          map.current.on('click', (e)=>{
-            let coord = e.lngLat
-            const siteFeatures = map.current.queryRenderedFeatures(e.point, {
+        map.current.on('click', (e)=>{
+          let coord = e.lngLat
+          const siteFeatures = map.current.queryRenderedFeatures(e.point, {
               layers: ['rsa-sites', 'featured-sites'] 
             });
             if (siteFeatures.length != 0) { //clicked on site
@@ -455,35 +472,62 @@ export default function MapComponent({map, mapReady, setMapReady, mapLayers, set
               });
               if (features.length != 0){
                 let topFeature = features[0];
-                const metadata = topFeature.layer.metadata
-                let data = metadata.fields.map(field => `<div>${field}: ${topFeature.properties[field]}</div>`).join("");
-                const customPopup = topFeature.layer.id == "water-survey-sites" ?
-                  `
-                  <div class="custom-popup">
-                    <div style="font-weight: 600">${metadata.name}</div>
-                    <hr/>
-                    ${topFeature.properties[metadata.identifier]}
-                  </div>
-                `
-                :
-                `
+                if (topFeature.layer.id == "survey-loc"){
+                  let wid = topFeature.properties.wetland_si
+                  let survey = survey_plants.find((s)=>s.wetland_si == wid)
+                  let popup_plants = survey.plants.split(",").map(plant =>{
+                    let parts = plant.split(":")
+                    let name = parts[0].trim()
+                    console.log(parts)
+                    let cat = plant_info[name].category
+                    console.log(cat)
+                    let color = classColors[cat]
+                    return `<div style="color: ${color}">${name}</div>`
+                  } ).join("")
+                  if (survey){
+                      new maplibregl.Popup()
+                      .setLngLat(e.lngLat)
+                      .setHTML(`<div class="plant-popup"><div style="font-weight: bold">Plants observed at this site </div>${popup_plants}</div>`)
+                      .addTo(map.current);
+                  }
+                }else{
+                  const metadata = topFeature.layer.metadata
+                  let data = metadata.fields.map(field => `<div>${field}: ${topFeature.properties[field]}</div>`).join("");
+                  const customPopup = topFeature.layer.id == "water-survey-sites" ?
+                    `
                     <div class="custom-popup">
-                      <h2>${metadata.layerName}</h2>
-                      ${data}
+                      <div style="font-weight: 600">${metadata.name}</div>
                       <hr/>
-                      ${metadata.description ? `<div class="popup-desc">${metadata.description}</div>` : ""}
-                      <div class="popup-source">Source Data: <a href=${metadata.sourceURL}>${metadata.sourceName}</a></div>
-                      <div class="popup-desc">${metadata.sourceDesc}</div>
+                      ${topFeature.properties[metadata.identifier]}
                     </div>
-                `
-                // const description = `<div class="popup-title">${name}:</div><div class="popup-value">${val}</div>`;
-                new maplibregl.Popup()
-                    .setLngLat(coord)
-                    .setHTML(customPopup)
-                    .addTo(map.current)
+                    `
+                    :
+                    `
+                      <div class="custom-popup">
+                        <h2>${metadata.layerName}</h2>
+                        ${data}
+                        <hr/>
+                        ${metadata.description ? `<div class="popup-desc">${metadata.description}</div>` : ""}
+                        <div class="popup-source">Source Data: <a href=${metadata.sourceURL}>${metadata.sourceName}</a></div>
+                        <div class="popup-desc">${metadata.sourceDesc}</div>
+                      </div>
+                  `
+                  // const description = `<div class="popup-title">${name}:</div><div class="popup-value">${val}</div>`;
+                  new maplibregl.Popup()
+                      .setLngLat(coord)
+                      .setHTML(customPopup)
+                      .addTo(map.current)     
+                } 
               }
             }
           })
+          //FIX hunts point park wrong label
+          map.current.setLayoutProperty('place_point_label_rank_5', 'text-field', [
+            'match',
+            ['get', 'name'],
+            'Lafayette Avenue Park', 'Hunts Point Park',
+            ['get', 'name'] 
+          ]);
 
           map.current.on('mousemove', 'rsa-sites', (e) => {
             if (e.features.length > 0) {
@@ -522,11 +566,30 @@ export default function MapComponent({map, mapReady, setMapReady, mapLayers, set
             sources: new Set(Object.keys(nextStyle.sources)),
             layers: new Set(nextStyle.layers.map((layer) => layer.id)),
           };
-  
+          let fixed = nextStyle.layers
+          if (newStyleUrl == "basemap.json"){ //fix hunts point label
+            fixed = nextStyle.layers.map((layer) => {
+              if (layer.id ==="place_point_label_rank_5"){
+                return {
+                  ...layer,
+                  layout: {
+                    ...layer.layout,
+                    'text-field': [
+                      'match',
+                      ['get', 'name'],
+                      'Lafayette Avenue Park', 'Hunts Point Park',
+                      ['get', 'name'] 
+                    ],
+                  },
+                }
+              }
+              return layer
+            });
+         }
           return {
             ...nextStyle,
             sources: { ...nextStyle.sources, ...customSources },
-            layers: [...nextStyle.layers, ...customLayers],
+            layers: [...fixed, ...customLayers],
           };
         },
       });

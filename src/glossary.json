@@ -5,6 +5,126 @@
     },
     {
         "term": "Combined sewer overflow (CSO)",
-        "definition": "A combined sewer system collects rainwater runoff, domestic sewage, and industrial waste water into a single pipe. Combined sewer overflows are discharge points where excess untreated water can be released into waterbodies when the sewer system's capacity is exceeded, typically during high rainfall events."
+        "definition": "A sewer system that collects rainwater runoff, domestic sewage, and industrial waste water into a single pipe. Combined sewer overflows are discharge points where excess untreated water can be released into waterbodies when the sewer system's capacity is exceeded, typically during high rainfall events."
+    },
+    {
+        "term": "Diameter at Breast Height (DBH)",
+        "definition": "The standard method of measuring standing tree trunk diameter, generally taken at 4.5 ft above ground level."
+    },
+    {
+        "term": "Emergent wetland",
+        "definition": "A type of wetland ecosystem found in transitional riparian zones between aquatic and terrestrial ecosystems."
+    },
+    {
+        "term": "Estuarine wetland",
+        "definition": "A type of wetland ecosystem found along the coast where freshwater systems meet the ocean. They are characterized by brackish water and tidal activity."
+    },
+    {
+        "term": "Facultative plants",
+        "definition": "Plants found in wetlands near 50% of the time and in the uplands near 50% of the time."
+    },
+    {
+        "term": "Facultative upland plants",
+        "definition": "Plants usually found in the uplands."
+    },
+    {
+        "term": "Facultative wetland plants",
+        "definition": "Plants usually found in wetlands."
+    },
+    {
+        "term": "Floodplain",
+        "definition": "The lowlying area of land adjacent to a water body that is likely to be inundated during high water events."
+    },
+    {
+        "term": "Forested wetland",
+        "definition": "A type of wetland ecosystem dominated by flood-tolerant tree species; also known as swamps."
+    },
+    {
+        "term": "Freshwater marsh",
+        "definition": "A type of marsh ecosystem with a unidirectional flow of freshwater from inland toward the sea."
+    },
+    {
+        "term": "Freshwater wetland",
+        "definition": "A wetland inundated by freshwater instead of brackish or saline water. They are generally non-tidal, but can be tidal."
+    },
+    {
+        "term": "Herbaceous plants",
+        "definition": "Non-woody plants that either grow perennially dying back to underground structures and resprouting each year, or grow annually releasing seeds before dying each year."
+    },
+    {
+        "term": "Hydric soils",
+        "definition": "Soils formed under conditions of saturation, flooding, or ponding long enough to develop anaerobic conditions in the upper part of the soil profile. Hydric soils one of the 3 essential characteristics of wetlands."
+    },
+    {
+        "term": "Invasive species",
+        "definition": "non-native species that pose a threat to native species and disrupt the natural balance of an ecosystem. Invasive species often exist without natural preditors in the region they have been exposed to, allowing their population to grow unchecked."
+    },
+    {
+        "term": "Marsh",
+        "definition": "A type of wetland ecosystem dominated by flood-tolerant grasses and herbaceous plants. Marshes generally have shallow water levels that fluctuate daily, seasonally, or annually. Plants growing in marshes continuously trap nutrients, sediments, and organic matter from incoming water in their roots, creating nutrient rich soils."
+    },
+    {
+        "term": "Estuarine wetland",
+        "definition": "A type of wetland ecosystem found along the coast where freshwater systems meet the ocean. They are characterized by brackish water and tidal activity."
+    },
+    {
+        "term": "Municipal Separate Storm Sewer System (MS4)",
+        "definition": "A publicly owned conveyance system - pipes, ditches, catch basins, swales, detention ponds, and related infrastructure — that is designed to collect and discharge stormwater runoff separately from the sanitary sewer system. Wastewater pipes connect directly to a waste treatment plant and the stormwater pipes connect directly to a local waterbody."
+    },
+    {
+        "term": "Native species",
+        "definition": "Plants usually found in the uplands."
+    },
+    {
+        "term": "Naturalized species",
+        "definition": "Species that are both non-native and non-invasive that have established within a new region without causing significant ecological harm.."
+    },
+    {
+        "term": "Non-native species",
+        "definition": "Species that have been introduced to a new region via human intervention. "
+    },
+    {
+        "term": "Non-tidal wetland",
+        "definition": " A type of wetland that is not subject to tidal action. Commonly found in riparian zones along bodies of water and anywhere the water table intercepts the soil surface. Commonly freshwater but can be brackish.."
+    },
+    {
+        "term": "Obligate plants",
+        "definition": "Plants found in wetlands 99% of the time."
+    },
+    {
+        "term": "Practical canopy",
+        "definition": "A measurement of the opportunity for tree canopy growth attained from the planting and growth of new trees in plantable areas, not including natural areas."
+    },
+    {
+        "term": "Riparian Zone",
+        "definition": "Transitional ecosystems between aquatic and terrestrial ecosystems."
+    },
+    {
+        "term": "Scrub/shrub wetland",
+        "definition": "A type of wetland ecosystem dominated by flood-tolerant woody shrubs standing less than 20 ft tall."
+    },
+    {
+        "term": "Tidal wetland",
+        "definition": "A type of wetland subject to fluctuating water levels due to tidal action and are characterized by distinct low and high marsh zones. Tidal wetlands are commonly brackish or saline, but can be freshwater."
+    },
+    {
+        "term": "Upland",
+        "definition": "Areas that occur well above the typical floodplain."
+    },
+    {
+        "term": "Upland plants",
+        "definition": "Plants are found in the uplands 99% of the time."
+    },
+    {
+        "term": "Watershed",
+        "definition": "The entire area of land that drains into a stream or river up to a single outflow point, generally at its mouth; also called a drainage basin."
+    },
+    {
+        "term": "Wetland",
+        "definition": "An ecosystem where water is present either at or near the surface of the soil seasonally, tidally, or year-round."
+    },
+    {
+        "term": "Woody plants",
+        "definition": "Perennial plants that produce hard, woody stems to support growth year after year."
     }
 ]
