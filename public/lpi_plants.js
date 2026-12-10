@@ -65,7 +65,7 @@ export const plant_info = {
     },
     "Cryptotaenia canadensis": {
         "category": "Native",
-        "common": "ryptotaenia canadensis"
+        "common": "Honewwort"
     },
     "Persicaria virginiana": {
         "category": "Native",
@@ -109,7 +109,7 @@ export const plant_info = {
     },
      "Sambucus canadensis": {
         "category": "Native",
-        "common": "Common Elderberryd"
+        "common": "Common Elderberry"
     },
     "Fraxinus pennsylvanica": {
         "category": "Native",
