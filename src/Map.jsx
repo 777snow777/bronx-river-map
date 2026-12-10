@@ -42,7 +42,7 @@ let BASEMAPS = [
 ]
 let lpiFn = "lpi_observations.csv"
 let rsaFn = "full_site_summaries.csv"
-let POPUP_LAYERS = ['nyc-wetlands', "survey-loc",'nac-wetlands', 'hydric-soils', 'practical-canopy', "1781-wetlands", "parks", "paved-marshland", "water-survey-sites", "soil-potential", "ms4-locations", "cso-locations", "ms4-drainage-area", "cso-drainage", "1891-wetlands"] 
+let POPUP_LAYERS = ['nyc-wetlands', 'nyc-wetlands-verified', "survey-loc",'nac-wetlands', 'hydric-soils', 'practical-canopy', "1781-wetlands", "parks", "paved-marshland", "water-survey-sites", "soil-potential", "ms4-locations", "cso-locations", "ms4-drainage-area", "cso-drainage", "1891-wetlands"] 
 
 function getColor(layer){
   let color = ""
@@ -508,7 +508,7 @@ export default function MapComponent({map, mapReady, setMapReady, mapLayers, set
                   }
                 }else{
                   const metadata = topFeature.layer.metadata
-                  let data = metadata.fields.map(field => `<div>${field}: ${topFeature.properties[field]}</div>`).join("");
+                  let data = metadata.fields.map(field => `<div><span style="color: #10098f; text-decoration: underline">${field}</span>: ${topFeature.properties[field]}</div>`).join("");
                   const customPopup = topFeature.layer.id == "water-survey-sites" ?
                     `
                     <div class="custom-popup">
