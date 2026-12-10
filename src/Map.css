@@ -100,3 +100,14 @@
   width: fit-content;
 }
 
+.popup-legend{
+  color: black;
+}
+
+.popup-plants{
+  margin: 5% 0 8%;
+}
+
+.plant-popup{
+  font-size: 0.85rem;
+}

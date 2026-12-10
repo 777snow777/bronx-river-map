@@ -42,7 +42,7 @@ let BASEMAPS = [
 ]
 let lpiFn = "lpi_observations.csv"
 let rsaFn = "full_site_summaries.csv"
-let POPUP_LAYERS = ['nyc-parks-wetlands', "survey-loc",'nac-wetlands', 'hydric-soils', 'practical-canopy', "1781-wetlands", "parks", "paved-marshland", "water-survey-sites", "soil-potential", "ms4-locations", "cso-locations", "ms4-drainage-area", "cso-drainage", "1891-wetlands"] 
+let POPUP_LAYERS = ['nyc-wetlands', "survey-loc",'nac-wetlands', 'hydric-soils', 'practical-canopy', "1781-wetlands", "parks", "paved-marshland", "water-survey-sites", "soil-potential", "ms4-locations", "cso-locations", "ms4-drainage-area", "cso-drainage", "1891-wetlands"] 
 
 function getColor(layer){
   let color = ""
@@ -129,7 +129,7 @@ export function renderLayer(layer, map){
   }
 }
 
-export default function MapComponent({map, mapReady, setMapReady, mapLayers, setMap, setRightPanelState,rightPanelState, setSiteData, selectedIdRef}) {
+export default function MapComponent({map, mapReady, setMapReady, mapLayers, setMap, setRightPanelState, popupRef, setSiteData, selectedIdRef}) {
   const baseIdsRef = useRef({
     sources: new Set(),
     layers: new Set(),
@@ -450,9 +450,9 @@ export default function MapComponent({map, mapReady, setMapReady, mapLayers, set
             'source': 'survey-loc-src',
             filter: ['literal', false], //hide all layers until selected
             paint: {
-                'circle-stroke-color': "#000533",
+                'circle-stroke-color': "#78c8ac",
                 "circle-stroke-width": 1,
-                'circle-color': "#000533",
+                'circle-color': "#00109d",
                 "circle-radius": 4,
                 "circle-opacity": 1,
             }
@@ -478,17 +478,33 @@ export default function MapComponent({map, mapReady, setMapReady, mapLayers, set
                   let popup_plants = survey.plants.split(",").map(plant =>{
                     let parts = plant.split(":")
                     let name = parts[0].trim()
-                    console.log(parts)
+                    let count = parts[1].trim()
                     let cat = plant_info[name].category
-                    console.log(cat)
                     let color = classColors[cat]
-                    return `<div style="color: ${color}">${name}</div>`
+                    return `<div><span style="color: ${color}">${plant_info[name].common}</span><span> (${count})</span></div>`
                   } ).join("")
                   if (survey){
-                      new maplibregl.Popup()
+                    popupRef.current = new maplibregl.Popup()
                       .setLngLat(e.lngLat)
-                      .setHTML(`<div class="plant-popup"><div style="font-weight: bold">Plants observed at this site </div>${popup_plants}</div>`)
+                      .setHTML(`<div class="plant-popup">
+                        <div style="font-weight: bold">Plants seen at this site </div><div style="font-weight: 300; border-bottom: 0.5px solid #d6d6d6">(Species abundance in parenthesis)</div>
+                        <div class="popup-plants">${popup_plants}</div>
+                        <div class="popup-legend">
+                        <div class="legend-item">
+                          <div class="legend-color" style="background-color: ${classColors["Native"]}"></div>
+                          <div class="legend-label">Native</div>
+                        </div>
+                        <div class="legend-item">
+                          <div class="legend-color" style="background-color: ${classColors["Invasive"]}"></div>
+                          <div class="legend-label">Invasive</div>
+                        </div>
+                        <div class="legend-item">
+                          <div class="legend-color" style="background-color: ${classColors["Naturalized"]}"></div>
+                          <div class="legend-label">Naturalized</div>
+                        </div>  
+                      `)
                       .addTo(map.current);
+                      
                   }
                 }else{
                   const metadata = topFeature.layer.metadata

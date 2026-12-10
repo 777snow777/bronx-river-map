@@ -4,7 +4,6 @@ import RsaSiteFeature from "./RsaSiteFeature";
 import MapComponent from "./Map";
 import LeftPanel from "./LeftPanel";
 import RightPanel from "./RightPanel";
-const GOOGLE_SCRIPT_ID = "AKfycbxRRHjZu-G1Djojo4qWnjgpMqupkDVl3MO3tP_s7aB3PvyirDawmeUCBnvsaQX7wZovHg"
 export default function PanelContainer({mapLayers}) {
     const [mapInstance, setMapInstance] = useState(null);
     const [leftPanelState, setLeftPanelState] = useState("data-layers")
@@ -16,6 +15,8 @@ export default function PanelContainer({mapLayers}) {
     const [mapReady, setMapReady] = useState(false)
     const selectedIdRef = useRef(null);
     const map = useRef(null);
+    const popupRef = useRef(null);
+
     function showFeaturedSites(){
         leftStateRef.current = "data-layers"
         setLeftPanelState("data-layers")
@@ -60,7 +61,7 @@ export default function PanelContainer({mapLayers}) {
             (plantProfiles) &&( mapReady) ? 
             <>         
             {(leftPanelState != "closed") && <LeftPanel leftPanelState={leftPanelState} rightPanelState={rightPanelState} setLeftPanelState={setLeftPanelState} leftStateRef={leftStateRef} setSiteData={setSiteData} setRightPanelState={setRightPanelState} map={mapInstance} plantProfiles={plantProfiles} mapLayers={mapLayers}/>}
-            {(rightPanelState != "closed") && (rightPanelState != "rsa") && <RightPanel rightPanelState={rightPanelState} setRightPanelState={setRightPanelState} map={mapInstance} plantProfiles={plantProfiles} selectedPlant={selectedPlant} setSelectedPlant={setSelectedPlant} selectedIdRef={selectedIdRef}/>}
+            {(rightPanelState != "closed") && (rightPanelState != "rsa") && <RightPanel rightPanelState={rightPanelState} setRightPanelState={setRightPanelState}  popupRef={popupRef} map={mapInstance} plantProfiles={plantProfiles} selectedPlant={selectedPlant} setSelectedPlant={setSelectedPlant} selectedIdRef={selectedIdRef}/>}
             {(rightPanelState == "rsa") && <RsaSiteFeature siteData={siteData} map={map} selectedIdRef={selectedIdRef} setRightPanelState={setRightPanelState}/>}
             </>
             :
@@ -68,7 +69,7 @@ export default function PanelContainer({mapLayers}) {
                 <div className="loader"></div> 
             </div>
         }
-            <MapComponent map={map} mapReady={mapReady} leftStateRef={leftStateRef} setMapReady={setMapReady} mapLayers={mapLayers} setMap={setMapInstance} selectedIdRef={selectedIdRef} setSiteData={setSiteData} setRightPanelState={setRightPanelState} rightPanelState={rightPanelState}/>
+            <MapComponent map={map} mapReady={mapReady} popupRef={popupRef} leftStateRef={leftStateRef} setMapReady={setMapReady} mapLayers={mapLayers} setMap={setMapInstance} selectedIdRef={selectedIdRef} setSiteData={setSiteData} setRightPanelState={setRightPanelState} rightPanelState={rightPanelState}/>
         </div>
         
     ) 

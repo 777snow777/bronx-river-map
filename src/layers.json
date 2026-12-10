@@ -141,7 +141,9 @@
                     "layerName": "Topography",
                     "sourceURL": "https://data.cityofnewyork.us/City-Government/upperobathymetric-LiDAR-Data-2017-/7sc8-jtbz/about_data",
                     "sourceName": "Topobathymetric LiDAR Data (2017)",
-                    "sourceDesc": "Topobathymetric data collected between 5/03/2017 and 5/17/2017 by the NYC Office of Technology and Innovation (OTI)."
+                    "sourceDesc": "Topobathymetric data collected between 5/03/2017 and 5/17/2017 by the NYC Office of Technology and Innovation (OTI).",
+                    "fields": ["Park Name"]
+
                 }
             }
         ]
@@ -151,38 +153,21 @@
     "description": "Wetlands are ecosystems where water is present either at or near the surface of the soil seasonally, tidally, or year-round. Prior to development, the Bronx River Watershed consisted of extensive and diverse wetland ecosystems. Now highly fragmented, the wetlands that remain today continue to provide critical habitat to local wildlife and act as natural water filters for the Bronx River.",
     "layers": [
         { 
-            "id": "nyc-parks-wetlands", 
-            "data": "parks_wetlands.geojson",
-            "opacity": 1,
+            "id": "potential-topo", 
+            "data": "lowlands.geojson",
+            "symbology": "single", 
             "type": "fill",
-            "symbology": "multi", 
-            "classField": "Wetland Type",
-            "classifications": {
-                "Emergent Wetland": {
-                    "color": "#d9fa6b",
-                    "description": "Found in transitional riparian zones between aquatic and terrestrial ecosystems."
-                }, 
-                "Estuarine Wetland": {
-                    "color": "#06bfaa",
-                    "description": "Found along the coast where freshwater systems meet the ocean. They are characterized by brackish water and tidal activity."
-                }, 
-                "Forested Wetland": {
-                    "color": "#3e590f",
-                    "description": "Dominated by flood-tolerant tree species."
-                },
-                "Scrub/Shrub Wetland": {
-                    "color": "#33cc38", 
-                    "description": "Dominated by flood-tolerant woody shrubs standing less than 20 ft tall."
-                }
-            },
-            "visibility": "visible",                
-            "level": "upper",
+            "opacity": 0.85,
+            "visibility": "visible",
+            "level": "lower",
+            "symbolName": "Within 2ft elevation of the river",
+            "color": "#006275",
             "metadata": {
-                "layerName": "Wetlands",
-                "sourceName": "NYC Wetlands",
-                "sourceURL": "https://data.cityofnewyork.us/dataset/NYC-Wetlands/p48c-iqtu/about_data",
-                "sourceDesc": "Dataset developed by NYC Parks using remote sensing, object-lowerd image analysis and field work to locate wetlands. Dataset initiated in 2016, with field work beginning 2020.",
-                "fields": ["Wetland Type"]
+                "layerName":  "Lowlands",
+                "description": "Wetlands often form in lowlands, as water flows to the lowest points of a landscape.",
+                "sourceURL": "https://data.cityofnewyork.us/City-Government/upperobathymetric-LiDAR-Data-2017-/7sc8-jtbz/about_data",
+                "sourceName": "Topobathymetric LiDAR Data (2017)",
+                "sourceDesc": "This layer was generated based on the lowest contour level, using a 2ft contouring of 2017 Topobathymetric Lidar data of NYC."
             }
         },
         { 
@@ -218,23 +203,70 @@
             }
         },
         { 
-            "id": "potential-topo", 
-            "data": "lowlands.geojson",
-            "symbology": "single", 
+            "id": "nyc-wetlands-verified", 
+            "data": "verified_wetlands.geojson",
+            "opacity": 1,
             "type": "fill",
-            "opacity": 0.75,
-            "visibility": "none",
-            "level": "top",
-            "symbolName": "Lowland",
-            "color": "#006275",
+            "symbology": "multi", 
+            "classField": "Wetland Type",
+            "classifications": {
+                "Estuarine Wetland": {
+                    "color": "#06bfaa",
+                    "description": "Found along the coast where freshwater systems meet the ocean. They are characterized by brackish water and tidal activity."
+                }, 
+                "Forested Wetland": {
+                    "color": "#3e590f",
+                    "description": "Dominated by flood-tolerant tree species."
+                }
+            },
+            "visibility": "visible",                
+            "level": "upper",
             "metadata": {
-                "layerName":  "Lowlands",
-                "description": "Wetlands often form in lowlands, as water flows to the lowest points of a landscape.",
-                "sourceURL": "https://data.cityofnewyork.us/City-Government/upperobathymetric-LiDAR-Data-2017-/7sc8-jtbz/about_data",
-                "sourceName": "Topobathymetric LiDAR Data (2017)",
-                "sourceDesc": "This layer was generated based on the lowest contour level, using a 10ft contouring of 2017 Topobathymetric Lidar data of NYC."
+                "description": "These wetlands were verified by NYC parks through hrough a series of desktop and field verification efforts beginning in 2020. Click on the wetland to view the veridication method applied.",
+                "layerName": "Wetlands (Verified)",
+                "sourceName": "NYC Wetlands",
+                "sourceURL": "https://data.cityofnewyork.us/dataset/NYC-Wetlands/p48c-iqtu/about_data",
+                "sourceDesc": "Remote sensing dataset initiated in 2016, with field work and desktop verification beginning 2020.",
+                "fields": ["Wetland Type", "Verification Method"]
+            }
+        },
+        { 
+            "id": "nyc-wetlands", 
+            "data": "parks_wetlands.geojson",
+            "opacity": 1,
+            "type": "fill",
+            "symbology": "multi", 
+            "classField": "Wetland Type",
+            "classifications": {
+                "Emergent Wetland": {
+                    "color": "#d9fa6b",
+                    "description": "Found in transitional riparian zones between aquatic and terrestrial ecosystems."
+                }, 
+                "Estuarine Wetland": {
+                    "color": "#06bfaa",
+                    "description": "Found along the coast where freshwater systems meet the ocean. They are characterized by brackish water and tidal activity."
+                }, 
+                "Forested Wetland": {
+                    "color": "#3e590f",
+                    "description": "Dominated by flood-tolerant tree species."
+                },
+                "Scrub/Shrub Wetland": {
+                    "color": "#33cc38", 
+                    "description": "Dominated by flood-tolerant woody shrubs standing less than 20 ft tall."
+                }
+            },
+            "visibility": "none",                
+            "level": "upper",
+            "metadata": {
+                "description": "These wetlands were identifed by NYC Parks using remote sensing and object-based image analysis. Some wetlands have have not been verified through ground-truth. Click on the wetland to view more about information about its verification status." ,
+                "layerName": "Wetlands (Verified + Unverified)",
+                "sourceName": "NYC Wetlands",
+                "sourceURL": "https://data.cityofnewyork.us/dataset/NYC-Wetlands/p48c-iqtu/about_data",
+                "sourceDesc": "Remote sensing dataset initiated in 2016, with field work and desktop verification beginning 2020.",
+                "fields": ["Wetland Type", "Verification Method"]
             }
         }
+        
     ]
   },
   {"category": "Soil",
@@ -319,11 +351,11 @@
                 "type": "circle",
                 "radius": 4,
                 "strokeWidth": 0.5,
-                "strokeColor": "#FF0000",
+                "strokeColor": "#b8844f",
                 "strokeOpacity": 1,
                 "symbology": "single",  
                 "opacity": 1,
-                "color": "#fac58c",
+                "color": "#b8844f",
                 "symbolName":  "MS4 outfall",
                 "visibility": "visible",
                 "level": "upper",
@@ -342,7 +374,7 @@
                 "type": "circle",
                 "radius": 4,
                 "strokeWidth": 0.5,
-                "strokeColor": "#FF0000",
+                "strokeColor": "#ba0270",
                 "strokeOpacity": 1,
                 "symbology": "single",  
                 "opacity": 1,

@@ -98,7 +98,6 @@ export default function DynamicTimeLayer({ map,  project, projectData}) {
         setMin(startIndex)
         setSelectedTimeline(val)
         setMax(startIndex + newData.length - 1)
-        console.log(startIndex)
         map.setFilter(project.projectID, ['==', ['get', 'Date'], projectData[startIndex].date]);
     }
     

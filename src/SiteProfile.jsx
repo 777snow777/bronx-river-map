@@ -1,9 +1,8 @@
 import "./panelcontainer.css";
 import React, {useEffect, useState } from 'react';
 
-export default function SiteProfile({map, siteProfileData, setRightPanelState}){
+export default function SiteProfile({map, siteProfileData, setRightPanelState, popupRef}){
     const [infoOpen, setInfoOpen] = useState(false)
-    
     useEffect(()=>{
         return (()=>{
             map.setFilter('site-profiles', ['literal', false]);
@@ -15,19 +14,26 @@ export default function SiteProfile({map, siteProfileData, setRightPanelState}){
         let nextState = !infoOpen
         setInfoOpen(nextState)
     }
+
+    function closeSite(){
+        if (popupRef.current){
+            popupRef.current.remove(); 
+        }
+        setRightPanelState("site-profiles")
+    }
     return (
         <>
         {siteProfileData &&
             <div className="site-profile">
                 <div className ="profile-top-heading">
-                    <button className="back-btn" onClick={()=>setRightPanelState("site-profiles")}>&lt;</button>
+                    <button className="back-btn" onClick={closeSite}>&lt;</button>
                     <div className="site-name">{siteProfileData["Site Name"]}</div>
                 </div>
                 {(siteProfileData.Survey == "Y") &&
                     <div className="survey-point-instr-wrapper">
                     <div className="survey-point-instr">
                         <div className="survey-point-legend">
-                            Click <span className="survey-point"></span> on the map to view a small sample of the plant communities present at this location in the park!
+                            Click one of the <span className="survey-point"></span> on the map to view a small sample of the plant communities present at this location in the park!
                         </div>
                         <button className="toggle-info" aria-label="More info" onClick={toggleInfo}>
                         ℹ

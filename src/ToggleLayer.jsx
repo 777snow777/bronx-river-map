@@ -1,7 +1,7 @@
 import "./panelcontainer.css";
 import { renderLayer } from "./Map";
 import React, { useState, useEffect } from 'react';
-let POPUP_LAYERS = ['nyc-parks-wetlands', 'nac-wetlands', 'hydric-soils', 'practical-canopy', "1781-wetlands", "parks", "paved-marshland", "soil-potential", "ms4-locations", "cso-locations"] 
+let POPUP_LAYERS = ['nyc-wetlands', 'nac-wetlands', 'hydric-soils', 'practical-canopy', "1781-wetlands", "parks", "paved-marshland", "soil-potential", "ms4-locations", "cso-locations"] 
 
 function highlightLayer(e, map, layer, value="all"){
   if (value == "all"){

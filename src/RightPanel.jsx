@@ -5,7 +5,7 @@ import "./panelcontainer.css";
 import Glossary from './Glossary';
 import SiteProfiles from './SiteProfiles';
 import SiteProfile from './SiteProfile';
-export default function RightPanel({rightPanelState, setRightPanelState, map, plantProfiles, selectedPlant, setSelectedPlant}) {
+export default function RightPanel({rightPanelState, setRightPanelState, map, plantProfiles, selectedPlant, setSelectedPlant, popupRef}) {
     const [prevState, setPrevState] = useState("plant-profiles")
     const [siteProfileData, setSiteProfileData] = useState(null)
     function selectPanelView(state){
@@ -19,7 +19,7 @@ export default function RightPanel({rightPanelState, setRightPanelState, map, pl
             case "site-profiles":
                 return (<SiteProfiles map={map} setRightPanelState={setRightPanelState} setSiteProfileData={setSiteProfileData} rightPanelState={rightPanelState}/>)
             case "site-profile":
-                return (<SiteProfile siteProfileData={siteProfileData} setRightPanelState={setRightPanelState} map={map}/>)
+                return (<SiteProfile siteProfileData={siteProfileData} setRightPanelState={setRightPanelState} map={map} popupRef={popupRef}/>)
             default:
                 return 
         }

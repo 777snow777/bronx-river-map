@@ -1,184 +1,248 @@
 export const plant_info = {
     "Reynoutria japonica": {
-        "category": "Invasive"
+        "category": "Invasive",
+        "common": "Japanese Knotweed"
     }, 
     "Acer saccharinum":{
-        "category": "Native"
+        "category": "Native",
+        "common": "Silver Maple"
     }, 
     "Eurybia divaricata": {
-        "category": "Native"
+        "category": "Native",
+        "common": "White Wood Aster"
     }, 
     "Symphyotrichum lateriflorum": {
-        "category": "Native"
+        "category": "Native",
+        "common": "Calico Aster"
     }, 
     "Viola sororia": {
-        "category": "Native"
+        "category": "Native",
+        "common": "Common Blue Violet"
     }, 
     "Morus alba": {
-        "category": "Naturalized"
+        "category": "Naturalized",
+        "common": "White Mulberry"
     }, 
     "Symphyotrichum cordifolium": {
-        "category": "Native"
+        "category": "Native",
+        "common": "Blue Wood Aster"
     }, 
     "Ageratina altissima": {
-        "category": "Native"
+        "category": "Native",
+        "common": "White Snakeroot"
     }, 
     "Fraxinus americana": {
-        "category": "Native"
+        "category": "Native",
+        "common": "White Ash"
     },
     "Celtis occidentalis": {
-        "category": "Native"
+        "category": "Native",
+        "common": "Hackberry"
     }, 
     "Artemisia vulgaris": {
-        "category": "Invasive"
+        "category": "Invasive",
+        "common": "Mugwort"
     }, 
     "Acer platanoides": {
-        "category": "Invasive"
+        "category": "Invasive",
+        "common": "Norway Maple"
     }, 
     "Toxicodendron radicans": {
-        "category": "Native"
+        "category": "Native",
+        "common": "Poison Ivy"
     }, 
     "Celastrus orbiculatus": {
-        "category": "Invasive"
+        "category": "Invasive",
+        "common": "Oriental Bittersweet"
     }, 
     "Cornus rugosa": {
-        "category": "Native"
+        "category": "Native",
+        "common": "Roundleaf Dogwood"
     }, 
     "Ampelopsis glandulosa": {
-        "category": "Invasive"
+        "category": "Invasive",
+        "common": "Porcelain Berry"
     },
     "Cryptotaenia canadensis": {
-        "category": "Native"
+        "category": "Native",
+        "common": "ryptotaenia canadensis"
     },
     "Persicaria virginiana": {
-        "category": "Native"
+        "category": "Native",
+        "common": "Jumpseed"
     },
     "Symphyotrichum drummondii": {
-        "category": "Native"
+        "category": "Native",
+        "common": "Drummond's Aster"
     },
     "Populus deltoides": {
-        "category": "Native"
+        "category": "Native",
+        "common": "Eastern Cottonwood"
     },
     "Anthriscus sylvestris": {
-        "category": "Invasive"
+        "category": "Invasive",
+        "common": "Cow Parsley"
     },
     "Alliaria petiolata": {
-        "category": "Invasive"
+        "category": "Invasive",
+        "common": "Garlic Mustard"
     },
     "Symphyotrichum lanceolatum": {
-        "category": "Native"
+        "category": "Native",
+        "common": "Panicled Aster"
     },
     "Urtica dioica": {
-        "category": "Native"
+        "category": "Native",
+        "common": "Common Nettle"
+    },
+    "Betula nigra": {
+        "category": "Native",
+        "common": "River Birch"
     },
     "Betula lenta": {
-        "category": "Native"
+        "category": "Native",
+        "common": "Sweet Birch"
     },
     "Parthenocissus quinquefolia": {
-        "category": "Native"
+        "category": "Native",
+        "common": "Virginia Creeper"
     },
      "Sambucus canadensis": {
-        "category": "Native"
+        "category": "Native",
+        "common": "Common Elderberryd"
     },
     "Fraxinus pennsylvanica": {
-        "category": "Native"
+        "category": "Native",
+        "common": "Green Ash"
     },
     "Impatiens capensis": {
-        "category": "Native"
+        "category": "Native",
+        "common": "Jewelweed"
     },
     "Pilea pumila": {
-        "category": "Native"
+        "category": "Native",
+        "common": "Canadian Clearweed"
     },
     "Vaccinium corymbosum": {
-        "category": "Native"
+        "category": "Native",
+        "common": "Highbush Blueberry"
     },
     "Stellaria media": {
-        "category": "Invasive"
+        "category": "Invasive",
+        "common": "Chickweed"
     },
     "Peltandra virginica": {
-        "category": "Native"
+        "category": "Native",
+        "common": "Green Arrow Arum"
     },
     "Ranunculus hispidus": {
-        "category": "Native"
+        "category": "Native",
+        "common": "Bristly Buttercup"
     },
     "Iris pseudacorus": {
-        "category": "Invasive"
+        "category": "Invasive",
+        "common": "Yellow Iris"
     },
      "Rosa multiflora": {
-        "category": "Invasive"
+        "category": "Invasive",
+        "common": "Multiflora Rose"
     },
      "Ligustrum obtusifolium": {
-        "category": "Invasive"
+        "category": "Invasive",
+        "common": "Amur Privet"
     },
      "Cornus amomum": {
-        "category": "Native"
+        "category": "Native",
+        "common": "Silky Dogwood"
     },
      "Smilax rotundifolia": {
-        "category": "Native"
+        "category": "Native",
+        "common": "Roundleaf Greenbriar"
     },
      "Viburnum prunifolium": {
-        "category": "Native"
+        "category": "Native",
+        "common": "Blackhaw"
     },
      "Ulmus americana": {
-        "category": "Native"
+        "category": "Native",
+        "common": "American Elm"
     },
     
     "Rudbeckia laciniata": {
-        "category": "Native"
+        "category": "Native",
+        "common": "Cutleaf Coneflower"
     },
      "Persicaria maculosa": {
-        "category": "Invasive"
+        "category": "Invasive",
+        "common": "Redshank"
     },
      "Bidens frondosa": {
-        "category": "Native"
+        "category": "Native",
+        "common": "Devil's Beggartick"
     },
      "Persicaria hydropiper": {
-        "category": "Invasive"
+        "category": "Invasive",
+        "common": "Water Pepper"
     },
      "Catalpa bignonioides": {
-        "category": "Naturalized"
+        "category": "Naturalized",
+        "common": "Southern Catalpa"
     },
      "Digitaria sanguinalis": {
-        "category": "Invasive"
+        "category": "Invasive",
+        "common": "Hairy Crabgrass"
     },
      "Persicaria longiseta": {
-        "category": "Naturalized"
+        "category": "Naturalized",
+        "common": "Low Smartweed"
     },
      "Laportea canadensis": {
-        "category": "Native"
+        "category": "Native",
+        "common": "Canadian Wood Nettle"
     },
      "Liquidambar styraciflua": {
-        "category": "Native"
+        "category": "Native",
+        "common": "Sweetgum"
     },
      "Setaria viridis": {
-        "category": "Invasive"
+        "category": "Invasive",
+        "common": "Green Bristle Grass"
     },
      "Digitaria ischaemum": {
-        "category": "Invasive"
+        "category": "Invasive",
+        "common": "Smooth Crabgrass"
     },
     "Oxalis dillenii": {
-        "category": "Native"
+        "category": "Native",
+        "common": "Slender Yellow Woodsorrel"
     },
      "Solanum americanum": {
-        "category": "Native"
+        "category": "Native",
+        "common": "American Black Nightshade"
     },
     "Galinsoga quadriradiata": {
-        "category": "Naturalized"
+        "category": "Naturalized",
+        "common": "Shaggy Soldier"
     },
      "Ludwigia palustris": {
-        "category": "Native"
+        "category": "Native",
+        "common": "Water Purslane"
     },
     "Verbena urticifolia": {
-        "category": "Native"
+        "category": "Native",
+        "common": "White Vervain"
     },
     "Solidago ulmifolia": {
-        "category": "Native"
+        "category": "Native",
+        "common": "Elmleaf Goldenrod"
     },
      "Geum canadense": {
-        "category": "Native"
+        "category": "Native",
+        "common": "White Avens"
     },
      "Catalpa speciosa": {
-        "category": "Naturalized"
+        "category": "Naturalized",
+        "common": "Northern Catalpa"
     },
     
 }
