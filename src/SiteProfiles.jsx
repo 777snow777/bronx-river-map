@@ -28,6 +28,7 @@ export default function SiteProfiles({map, setRightPanelState, setSiteProfileDat
 
         Papa.parse(sitesFn, {
             download: true,
+            skipEmptyLines: true,
             delimiter: ",",
             header: true,        
             complete: function (results) {
