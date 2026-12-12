@@ -86,14 +86,15 @@ export default function WetlandPlantFinder({map}){
                 <div className="filter-option">
                         <div className="filter-heading">Wetland Indicator Status</div>
                         <select id="plantGroup" className="plant-group" name="plantGroup" value={selectedStatus} onChange={handleStatusChange}>
-                                <option value="all">Obligative & Facultative Wetland</option>
-                                <option value="obg">Obligative</option>
+                                <option value="all">Obligate & Facultative Wetland</option>
+                                <option value="obg">Obligate</option>
                                 <option value="facw">Facultative Wetland</option>
                         </select>
                 </div>
                 <div className="wetland-plants-key">
                     <div className="key-item"><div className="color" style={{backgroundColor: classColors["Native"]}}></div><div>Native</div></div>
                     <div className="key-item"><div className="color" style={{backgroundColor: classColors["Naturalized"]}}></div><div>Naturalized</div></div>
+                    <div className="key-item"><div className="color" style={{backgroundColor: classColors["Invasive"]}}></div><div>Invasive</div></div>
                 </div>
             </div>
             <div className="list-container">   

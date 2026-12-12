@@ -31,7 +31,7 @@
     },
 "woody" :
     {
-        "category": "Woody Stems Per Hectare",
+        "category": "Woody Coverage Per Hectare",
         "layers": [
             { 
                 "id": "native-tree-seedlings", 

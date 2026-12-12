@@ -320,7 +320,7 @@ export default function MapComponent({map, mapReady, setMapReady, mapLayers, set
                       ['boolean', ['feature-state', 'hover'], false],
                       ['boolean', ['feature-state', 'selected'], false]
                     ],
-                  2,
+                  3,
                   1.5
                 ],
               'line-opacity': 0

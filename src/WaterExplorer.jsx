@@ -4,19 +4,19 @@ import waterProjects from "./water_layers.json"
 import WaterVis from "./WaterVis";
 import DynamicTimeLayer from "./DynamicTimeLayer";
 export const siteColors = {
-    "Muskrat Cove Outfall": "#EE2B2B", 
-    "McLean & Wakefield Aves": "#EEB42B",  
-    "Shoelace Park": "#bdd102", 
-    "Burk Ave Bridge": "#9DEE2B",
+    "Yonkers - Muskrat Cove Outfall": "#EE2B2B", 
+    "Yonkers - McLean & Wakefield Aves": "#EEB42B",  
+    "Shoelace Park Canoe Launch": "#bdd102", 
+    "Bronx - Burke Ave Bridge": "#9DEE2B",
     "Mitsubishi Riverwalk": "#1cb030",
-    "River Park at 182nd St": "#2BEECB",
-    "Starlight Park": "#2BCBEE",
+    "Bronx - River Park at 182nd St": "#2BEECB",
+    "Starlight Park - N. Dock": "#2BCBEE",
     "Concrete Plant Park": "#2B87EE",
     "Garrison Park": "#86cfbf", 
     "Hunts Point Riverside Park": "#2d7891",
     "Hunts Point": "#2d3791",
     "Soundview Park": "#a9b1e8",
-    "Soundview Park - HP009 Outfall": "#803bf7",
+    "HP009 Outfall": "#803bf7",
     "Soundview Park South": "#bc9bd4",
     "Soundview Park - Mouth of River": "#E22BEE",
     "Estuary": "#a83485",
@@ -30,8 +30,61 @@ export default function WaterExplorer({map, appliedLayers}) {
     const [sites, setSites] = useState([selectedProject.locations[0]])
     const [selectedTimeline, setSelectedTimeline] = useState("all")
     const [projectData, setProjectData] = useState(null)
+    const [surveyYears, setSurveyYears] = useState([])
+    function getSheetsData(project){
+        const encodedSheet = encodeURIComponent(project.sheetName);
+        let data = project.dataURL+encodedSheet
+        console.log(data)
+        fetch(data)
+            .then((res) => res.text())
+            .then((text) => {
+                const jsonString = text.substring(47).slice(0, -2);
+                const json = JSON.parse(jsonString);
+                console.log(json)
+                const parsedData = []
+                let years = []
+                json.table.rows.forEach((row, rowIndex)=>{
+                    row.c.forEach((col, colIndex)=>{
+                        let site = json.table.cols[colIndex].label 
+                        let siteParts = site.split(" ")
+                        if (siteParts.length > 1){
+                            site = siteParts.slice(1).join(" ")
+                        }
+                        let date = row.c[0].f
+                        let year = new Date(date).getFullYear()
+                        if (project.locations.includes(site) && col && (year > Number(2013))){
+                            let entry = {
+                                id: `${rowIndex}-${colIndex}`,
+                                site: site,
+                                date: date,
+                                lng: project.coord[site].lng,
+                                lat: project.coord[site].lat,
+                                measurements: {"enterococcus" : col.v}
+                            }
+                            parsedData.push(entry)
+                            years.push(year)
+                        }
+                    })
+                })
+                setSurveyYears([...new Set(years)])
+                parsedData.sort((a, b)=>{return new Date(a.date) - new Date(b.date)})
+                setProjectData(parsedData)
+                setSites(project.locations)
+                if (!years.includes(selectedTimeline)){
+                    setSelectedTimeline("all")
+                }
+            })
+            .catch((err) => console.error('Failed to fetch sheet:', err));
+    }
+
     async function loadProjectData(project) {
-        const response = await fetch(project.data);
+        let data = project.data
+        if (project.name == "Project Water DROP"){
+            getSheetsData(project)
+            return
+        }
+        const response = await fetch(data);
+        console.log(response)
         const geojson = await response.json(); 
         const parsedData = geojson.features.map((feature, index) => ({
           id: feature.id || index,
@@ -43,6 +96,7 @@ export default function WaterExplorer({map, appliedLayers}) {
         })).sort((a, b)=>{return new Date(a.date) - new Date(b.date)});
         setProjectData(parsedData)
         setSites(project.locations)
+        setSurveyYears(project.years)
         if (!project.years.includes(selectedTimeline)){
             setSelectedTimeline("all")
         }
@@ -107,7 +161,7 @@ export default function WaterExplorer({map, appliedLayers}) {
     }
 
     function selectAllSites(e){
-        setSites(layer.locations)
+        setSites(selectedProject.locations)
     }
 
     function updateSelectedSites(e){
@@ -130,6 +184,7 @@ export default function WaterExplorer({map, appliedLayers}) {
                         <input type="checkbox" checked={hide} onChange={toggleLayers}/>
                         <div className="checkbox-label">Hide map layers</div>
                     </div>
+                    <div className="cso-legend"><div className="cso-icon"></div><p>Combined Sewage Overflow Outfall</p></div>
                     <div className="project-option">
                         <div className="filter-heading">Project</div>
                         <select className="water-project" name="waterProject" value={selectedProject.name} onChange={handleProjectChange}>
@@ -152,7 +207,7 @@ export default function WaterExplorer({map, appliedLayers}) {
                         <div className="filter-heading">Timeline</div>
                         <select className="select-timeline" value={selectedTimeline} onChange={selectTimeline}>
                             <option value="all">All survey years</option>
-                            {selectedProject.years.map((year, index)=>(
+                            {surveyYears.map((year, index)=>(
                                 <option key={index} value={year}>{year}</option>
                             ))}
                         </select>
@@ -164,7 +219,7 @@ export default function WaterExplorer({map, appliedLayers}) {
                                 <div className="toggle-site-list" onClick={toggleSitesList}>+</div>
                             }
                         </div>
-                        {sites && <div className="sites" style={{display: showSiteList ? "block" : "none"}}>
+                        {sites && <div className="sites" style={{display: showSiteList ? "flex" : "none"}}>
                         <div className="select-all-sites" onClick={selectAllSites}> Select All</div> 
                         {selectedProject.locations.map((site, index)=>(
                         <div className="select-site" key={index} onMouseEnter={()=>highlightName(site)} onMouseLeave={()=>removeHighlightName(site)}>
@@ -182,7 +237,7 @@ export default function WaterExplorer({map, appliedLayers}) {
                         <WaterVis key={index} map={map} layer={layer} sites={sites} selectedTimeline={selectedTimeline} projectData={projectData}/>
                     ))} 
                 </div>
-                {projectData && <DynamicTimeLayer map={map} project={selectedProject} projectData={projectData}/>}
+                {projectData && <DynamicTimeLayer map={map} project={selectedProject} projectData={projectData} years={surveyYears}/>}
             </div>
         </div>    
     )

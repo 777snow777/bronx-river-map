@@ -47,7 +47,6 @@ export default function WaterVis({map, layer, sites, selectedTimeline, projectDa
             const site = f.site;
             const rawDate = f.date;
             const yValue = Number(f.measurement); 
-    
             if (!site || rawDate == null || Number.isNaN(yValue)) return acc;
             let siteEntry = acc.find((item) => item.id === site);
             if (!siteEntry) {
@@ -67,6 +66,7 @@ export default function WaterVis({map, layer, sites, selectedTimeline, projectDa
             return acc;
           }, []);
         datasets.forEach((ds) => ds.points.sort((a, b) => a.x - b.x));
+        console.log(datasets)
         setSelectedData(datasets)
     }
 

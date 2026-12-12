@@ -2,11 +2,57 @@
     {
     "name": "Project Water DROP",
     "projectID": "water-drop",
+    "dataURL": "https://docs.google.com/spreadsheets/d/1YBuakrAXyUro3caw03dicGitl77XSRfGeUW339pICDw/gviz/tq?tqx=out:json&sheet=", 
+    "sheetName": "All Sites Data",
     "projectURL": "https://bronxriver.org/restoration-access/restoring-the-ecology/project-water-drop",
     "projectDesc": "Project Water DROP (Detecting River Outfalls and Pollutants) is a citizen science initiative led by the Bronx River Alliance, measuring Enterococcus bacteria levels in the Bronx River.",
-    "locations": ["Muskrat Cove Outfall",  "McLean & Wakefield Aves", "Shoelace Park", "Burk Ave Bridge", "Mitsubishi Riverwalk", "River Park at 182nd St", "Starlight Park", "Concrete Plant Park", "Hunts Point Riverside Park", "Soundview Park - HP009 Outfall", "Soundview Park - Mouth of River" ],
-    "years": ["2014", "2015","2016","2017","2018", "2019", "2020", "2021","2022","2023", "2024", "2025"],
-    "data": "enterococcus_dates.geojson",
+    "locations": ["Yonkers - McLean & Wakefield Aves",  "Yonkers - Muskrat Cove Outfall", "Shoelace Park Canoe Launch", "Bronx - Burke Ave Bridge", "Mitsubishi Riverwalk", "Bronx - River Park at 182nd St", "Starlight Park - N. Dock", "Concrete Plant Park", "Hunts Point Riverside Park", "HP009 Outfall", "Soundview Park - Mouth of River" ],
+    "coord":{
+        "Yonkers - McLean & Wakefield Aves": {
+            "lng": -73.8597,
+            "lat": 40.9015
+        },
+        "Yonkers - Muskrat Cove Outfall": {
+            "lng": -73.8601,
+            "lat": 40.9011
+        },
+        "Shoelace Park Canoe Launch": {
+            "lng": -73.8673,
+            "lat": 40.8845
+        },
+        "Bronx - Burke Ave Bridge": {
+            "lng": -73.8727,
+            "lat": 40.8713
+        },
+        "Mitsubishi Riverwalk": {
+            "lng": -73.87626,
+            "lat": 40.8548
+        },
+        "Bronx - River Park at 182nd St": {
+            "lng": -73.8770,
+            "lat": 40.8424
+        },
+        "Starlight Park - N. Dock": {
+            "lng": -73.8828,
+            "lat": 40.8323
+        },
+        "Concrete Plant Park": {
+            "lng": -73.88505,
+            "lat": 40.82449
+        },
+        "Hunts Point Riverside Park": {
+            "lng": -73.8813,
+            "lat": 40.8180
+        },
+        "HP009 Outfall": {
+            "lng": -73.8708,
+            "lat": 40.8144
+        },
+        "Soundview Park - Mouth of River": {
+            "lng": -73.8675,
+            "lat": 40.8105
+        }
+    },
     "datasets":    
         [{ 
                 "id": "enterococcus", 
@@ -48,7 +94,7 @@
             "classField": "temp",
             "min": 13,
             "max": 24,
-            "range": [0, 25],
+            "range": [10, 25],
             "unit": "°C"       
         },
         { 
@@ -58,7 +104,7 @@
             "dynamicTime": true,
             "min": 12,
             "max": 27,
-            "range": [0, 30],
+            "range": [10, 30],
             "unit": "ppt",
             "classField": "salinity",
             "description": "Sewage and road salt runoff raises the salinity of the river. This can lower biodiversity by creating an ecosystem where only pollution and salt-tolerant species can thrive."

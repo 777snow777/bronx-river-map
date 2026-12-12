@@ -2,7 +2,7 @@ import "./panelcontainer.css";
 import React, { useState, useEffect } from 'react';
 
 //project = metadata about the water monitoring project, projectData is parsed project data
-export default function DynamicTimeLayer({ map,  project, projectData}) {
+export default function DynamicTimeLayer({ map,  project, projectData, years}) {
     const [max, setMax] = useState(0)
     const [min, setMin] = useState(0)
     const [selectedIndex, setSelectedIndex] = useState(0)
@@ -15,11 +15,32 @@ export default function DynamicTimeLayer({ map,  project, projectData}) {
         setSelectedMeasurement(project.datasets[0].classField)
         setLayer(project.datasets[0])
         setMax(projectData.length - 1)  
+        console.log(projectData)
+        console.log(project.name)
         if (!map.getSource(project.projectID+"-src")){
+            const geojsonData = (project.name == "Project Water DROP") ? {
+                type: 'FeatureCollection',
+                features: projectData.map(({measurements, date, ...entry }) => ({
+                  type: 'Feature',
+                  id: entry.id, 
+                  geometry: {
+                    type: 'Point',
+                    coordinates: [entry.lng, entry.lat] 
+                  },
+                  properties: {
+                    ...entry,
+                    ...measurements,
+                    Date: date
+                  }
+                }))
+            } : project.data  
+            console.log(geojsonData)
+            console.log(selectedMeasurement)
             map.addSource(project.projectID+"-src", {
                 type: 'geojson',
-                data: project.data
+                data: geojsonData
             }); 
+            console.log(layer)
             map.addLayer({
                 'id': project.projectID,
                 'type': 'circle',
@@ -66,23 +87,29 @@ export default function DynamicTimeLayer({ map,  project, projectData}) {
         map.setFilter(project.projectID, ['==', ['get', 'Date'], projectData[index].date]);
     }
 
-    function displayDate(date){
-        let parts = projectData[selectedIndex].date.split("-")
-        return `${parts[1]}-${parts[2]}-${parts[0]}`
+    function displayDate(){
+        let date = projectData[selectedIndex].date
+        if (date.includes("-")){ //these dates are formatted YYYY-MM-DD -> MM/DD/YYYY
+            let parts = date.split("-")
+            date = `${parts[1]}/${parts[2]}/${parts[0]}`
+        } 
+        return date
     }
 
     function changeMeasurement(e){
         let val = e.target.value
+        console.log(val)
         setSelectedMeasurement(val)
         let pLayer = project.datasets.find((l)=>l.classField == val)
+        console.log(pLayer)
         setLayer(pLayer)
+        console.log(pLayer.range[0])
         map.setPaintProperty(project.projectID, "circle-color", [
             'interpolate',
             ['linear'],
             ['get', val], 
-            pLayer.range[0], "#00AA00",
-            0.4*pLayer.range[1], "#b36d04", 
-            pLayer.range[1], "#AA0000"
+            pLayer.range[0], "#00aa00",
+            pLayer.range[1], "#bf0404"
         ])
     }
 
@@ -115,7 +142,7 @@ export default function DynamicTimeLayer({ map,  project, projectData}) {
                     <div className="select-measurement">
                         <select className="water-dropdown" value={selectedTimeline} onChange={changeTimeline}>
                             <option value="all">All Survey Years</option>
-                            {project.years.map((year, index) =>(
+                            {years.map((year, index) =>(
                                 <option key={index} value={year}>{year}</option>
                             ))}
                         </select>
