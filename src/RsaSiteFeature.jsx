@@ -90,7 +90,7 @@ export default function RsaSiteFeature({siteData, selectedIdRef, map, setRightPa
                             <div className="site-overview">
                                 <div className="overview-entry"><span className="overview-label">Invasive herbaceous cover: </span><span>{siteData.Invasive_Herb_Perc}%</span></div>
                                 <div className="overview-entry"><span className="overview-label">Native herbaceous cover: </span><span>{siteData.Native_Herb_Perc}%</span></div>
-                                <div className="overview-multi"><span className="overview-label">Woody stems per hectare:</span>
+                                <div className="overview-multi"><span className="overview-label">Woody seedlings & midstory (stems per hectare)</span>
                                     <div className="overview-entry2">
                                         <div className="overview-entry3"><span>Native Seedlings:</span><span> {Math.round(siteData.Native_Tree_Seedlings_Ha)}</span></div>
                                         <div className="overview-entry3"><span>Native Midstory:</span> <span>{Math.round(siteData.Native_Midstory_Ha)}</span></div>
@@ -98,10 +98,10 @@ export default function RsaSiteFeature({siteData, selectedIdRef, map, setRightPa
                                     </div>
                                     
                                 </div>
-                                <div className="overview-multi"><span className="overview-label">Overstory m<sup>2</sup> BA / Ha :</span>
+                                <div className="overview-multi"><span className="overview-label">Woody overstory (m<sup>2</sup> of basal area per hectare)</span>
                                 <div className="overview-entry2">
-                                        <div className="overview-entry3"><span>Midstory:</span> <span>{siteData.Survey_1_Native_Overstory_m2_BA_Ha}</span></div>
-                                        <div className="overview-entry3"><span>Overstory:</span><span>{siteData.Invasive_Overstory_m2_BA_Ha}</span></div>
+                                        <div className="overview-entry3"><span>Native Overstory:</span> <span>{siteData.Survey_1_Native_Overstory_m2_BA_Ha}</span></div>
+                                        <div className="overview-entry3"><span>Invasive Overstory:</span><span>{siteData.Invasive_Overstory_m2_BA_Ha}</span></div>
                                     </div>
                                 </div>
                             </div>
