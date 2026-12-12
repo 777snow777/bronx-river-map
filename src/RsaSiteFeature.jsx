@@ -98,7 +98,7 @@ export default function RsaSiteFeature({siteData, selectedIdRef, map, setRightPa
                                     </div>
                                     
                                 </div>
-                                <div className="overview-multi"><span className="overview-label">Woody overstory (m<sup>2</sup> of basal area per hectare)</span>
+                                <div className="overview-multi"><span className="overview-label">Woody overstory (basal area per hectare - m<sup>2</sup>)</span>
                                 <div className="overview-entry2">
                                         <div className="overview-entry3"><span>Native Overstory:</span> <span>{siteData.Survey_1_Native_Overstory_m2_BA_Ha}</span></div>
                                         <div className="overview-entry3"><span>Invasive Overstory:</span><span>{siteData.Invasive_Overstory_m2_BA_Ha}</span></div>
