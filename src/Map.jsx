@@ -508,7 +508,7 @@ export default function MapComponent({map, mapReady, setMapReady, mapLayers, set
                   }
                 }else{
                   const metadata = topFeature.layer.metadata
-                  let data = metadata.fields.map(field => `<div><span style="color: #10098f; text-decoration: underline">${field}</span>: ${topFeature.properties[field]}</div>`).join("");
+                  let data = metadata.fields.map(field => `<div><span style="color: #c43906; text-decoration: underline">${field}</span>: ${topFeature.properties[field]}</div>`).join("");
                   const customPopup = topFeature.layer.id == "water-survey-sites" ?
                     `
                     <div class="custom-popup">
