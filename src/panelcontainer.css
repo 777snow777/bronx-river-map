@@ -163,12 +163,15 @@ a{
 .plant-list, .site-list{
     font-size: 0.8em;
     width: 100%;
-    padding-bottom: 5%;
     box-sizing: border-box;
 }
 
 .plant-list{
-    padding-top: 5%;
+    padding-bottom: 2%;
+}
+
+.site-list{
+    padding-bottom: 5%;
 }
 
 .section-heading, .chart-heading{

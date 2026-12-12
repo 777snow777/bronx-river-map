@@ -46,7 +46,7 @@ export default function SiteProfile({map, siteProfileData, setRightPanelState, p
                 }
                 {Object.entries(siteProfileData).map(([key, val])=>(
                     <div key={key}>
-                    {(val != "") && (key != "Survey")&&(key != "Site Name") &&
+                    {(val != "") && (key != "Longitude")&&(key != "Latitude")&&(key != "Site Name") && 
                         <div className="site-category">
                             <div className="site-category-title">{key}</div>
                             <div className="site-category-desc">{val}</div>

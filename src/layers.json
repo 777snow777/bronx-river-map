@@ -160,14 +160,14 @@
             "opacity": 0.85,
             "visibility": "visible",
             "level": "lower",
-            "symbolName": "Within 2ft elevation of the river",
+            "symbolName": "Within 10ft elevation of the river",
             "color": "#006275",
             "metadata": {
                 "layerName":  "Lowlands",
                 "description": "Wetlands often form in lowlands, as water flows to the lowest points of a landscape.",
                 "sourceURL": "https://data.cityofnewyork.us/City-Government/upperobathymetric-LiDAR-Data-2017-/7sc8-jtbz/about_data",
                 "sourceName": "Topobathymetric LiDAR Data (2017)",
-                "sourceDesc": "This layer was generated based on the lowest contour level, using a 2ft contouring of 2017 Topobathymetric Lidar data of NYC."
+                "sourceDesc": "This layer was generated based on the lowest contour level, using a 10ft contouring of 2017 Topobathymetric Lidar data of NYC."
             }
         },
         { 

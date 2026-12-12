@@ -1,7 +1,7 @@
 import Papa from "papaparse";
 import React, { useState, useRef, useEffect } from 'react';
 import './panelcontainer.css';
-let sitesFn = "site_profiles.csv"
+let sitesFn = "site_profiles3.csv"
 
 export default function SiteProfiles({map, setRightPanelState, setSiteProfileData, rightPanelState}){
     const [siteData, setSiteData] = useState(null)
@@ -50,6 +50,12 @@ export default function SiteProfiles({map, setRightPanelState, setSiteProfileDat
     }
 
     function openSite(siteData){
+        let lngLat = [siteData["Longitude"], siteData["Latitude"]]
+        map.flyTo({
+            center: lngLat,
+            zoom: 15, 
+            essential: true 
+          });
         setSiteProfileData(siteData)
         setRightPanelState("site-profile")
     }
