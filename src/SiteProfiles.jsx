@@ -1,7 +1,7 @@
 import Papa from "papaparse";
 import React, { useState, useRef, useEffect } from 'react';
 import './panelcontainer.css';
-let sitesFn = "site_profiles3.csv"
+let sitesFn = "site_profiles.csv"
 
 export default function SiteProfiles({map, setRightPanelState, setSiteProfileData, rightPanelState}){
     const [siteData, setSiteData] = useState(null)
