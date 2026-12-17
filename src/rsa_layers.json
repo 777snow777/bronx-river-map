@@ -13,7 +13,8 @@
                 "data": "rsa_sites_full.geojson",
                 "type": "fill",
                 "symbology": "gradient",
-                "visibility": "visible"
+                "visibility": "visible",
+                "units": "Percent of canopy coverage"
             },
             { 
                 "id": "invasive-herb-perc", 
@@ -25,7 +26,8 @@
                 "data": "rsa_sites_full.geojson",
                 "type": "fill",
                 "symbology": "gradient",
-                "visibility": "visible"
+                "visibility": "visible",
+                "units": "Percent of canopy coverage"
             }
         ]
     },
@@ -43,7 +45,8 @@
                 "data": "rsa_sites_full.geojson",
                 "type": "fill",
                 "symbology": "gradient",
-                "visibility": "visible"
+                "visibility": "visible",
+                "units": "Estimated woody stem count per hectare"
             },
             { 
                 "id": "invasive-midstory", 
@@ -55,7 +58,8 @@
                 "data": "rsa_sites_full.geojson",
                 "type": "fill",
                 "symbology": "gradient",
-                "visibility": "visible"
+                "visibility": "visible",
+                "units": "Estimated woody stem count per hectare"
             },
             { 
                 "id": "native-midstory", 
@@ -67,7 +71,8 @@
                 "data": "rsa_sites_full.geojson",
                 "type": "fill",
                 "symbology": "gradient",
-                "visibility": "visible"
+                "visibility": "visible",
+                "units": "Estimated woody stem count per hectare"
             },
             { 
                 "id": "invasive-overstory", 
@@ -79,7 +84,8 @@
                 "data": "rsa_sites_full.geojson",
                 "type": "fill",
                 "symbology": "gradient",
-                "visibility": "visible"
+                "visibility": "visible",
+                "units": "Estimated woody basal area per hectare"
             }, { 
                 "id": "native-overstory", 
                 "label": "Native Overstory", 
@@ -90,7 +96,8 @@
                 "data": "rsa_sites_full.geojson",
                 "type": "fill",
                 "symbology": "gradient",
-                "visibility": "visible"
+                "visibility": "visible",
+                "units": "Estimated woody stem count per hectare"
             }
         ]
     }

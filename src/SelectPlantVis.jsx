@@ -1,7 +1,7 @@
 import React, {useRef, useState, useEffect} from 'react';
 import { renderLayer } from "./Map";
 
-export default function PlantVis({map, layers, label}) {
+export default function PlantVis({map, layers}) {
     const [selectedGroup, setSelectedGroup] = useState(layers[0])
     const currSelected = useRef(selectedGroup)
     function handleChangeGroup(event){
@@ -49,7 +49,7 @@ export default function PlantVis({map, layers, label}) {
                     <div className="layer-gradient">
                         <div className="gradient-color" style={{background: `linear-gradient(to top, #FFFFFF, ${(currSelected.current.id.includes("invasive")) ? '#e30202' : '#0202d4'}`}}></div>
                         <div className="gradient-scale"><div>{currSelected.current.classRange[1]}</div><div>{currSelected.current.classRange[0]}</div></div>
-                        <div>{label}</div>
+                        <div>{currSelected.current.units}</div>
                     </div>
                     <div className="layer-single">
                         <div className="fill-color" style={{background: "#474747"}}></div>
