@@ -37,7 +37,7 @@ export const survey_plants = [
     },
     {
         wetland_si: "10",
-        plants: "Peltandra virginica : 8, Symphyotrichum lateriflorum : 6, Symphyotrichum lanceolatum : 5, Ranunculus hispidus : 4, Iris pseudacorus : 4, Rosa multiflora : 3, Ligustrum obtusifolium : 3, Cornus amomum : 1, Fraxinus pennsylvanica : 1, Urtica dioica : 1, Toxicodendron radicans : 1, Smilax rotundifolia : 1, grass : 1, Parthenocissus quinquefolia : 1"
+        plants: "Peltandra virginica : 8, Symphyotrichum lateriflorum : 6, Symphyotrichum lanceolatum : 5, Ranunculus hispidus : 4, Iris pseudacorus : 4, Rosa multiflora : 3, Ligustrum obtusifolium : 3, Cornus amomum : 1, Fraxinus pennsylvanica : 1, Urtica dioica : 1, Toxicodendron radicans : 1, Smilax rotundifolia : 1, Parthenocissus quinquefolia : 1"
     },
     {
         wetland_si: "11",

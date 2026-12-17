@@ -360,7 +360,7 @@
                 "visibility": "visible",
                 "level": "upper",
                 "metadata": {
-                    "layerName": "MS4 Outfalls",
+                    "layerName": "Municipal Separate Storm Sewer System (MS4) Outfalls",
                     "description": "Location where the Municipal Separate Storm Sewer System (MS4) discharges stormwater runoff directly into the Bronx River.",
                     "sourceURL": "https://data.cityofnewyork.us/Environment/Municipal-Separate-Storm-Sewer-System-MS4-Data/j57c-rqtq/about_data",
                     "sourceName": "Municipal Separate Storm Sewer System (MS4) Data",
@@ -380,11 +380,11 @@
                 "opacity": 1,
                 "classField": "Waterbody",
                 "color": "#a9a2b0",
-                "symbolName":  "Combined Sewer Sewage Overflow outfall",
+                "symbolName":  "CSO outfall",
                 "visibility": "visible",
                 "level": "upper",
                 "metadata": {
-                    "layerName": "Combined Sewer Overflow",
+                    "layerName": "Combined Sewer Overflow (CSO) Outfall",
                     "sourceName": "Combined Sewer Overflows (CSOs) Map",
                     "description": "Location where the Combine Sewer System dischares stormwater runoff and untreated sewage directly into the Bronx River.",
                     "sourceURL": "https://data.ny.gov/Energy-Environment/Combined-Sewer-Overflows-CSOs-Map/i8hd-rmbi",
