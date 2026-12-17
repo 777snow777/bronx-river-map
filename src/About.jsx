@@ -15,7 +15,7 @@ export default function About({}){
                 <li><a href="mailto:77snows@gmaii.com">77snows@gmaii.com</a></li>
                 <li><a href="mailto:avvenditti@gmail.com">avvenditti@gmail.com</a></li>
             </ul></div>
-            <div>Our source code is available <a href="https://github.com/777snow777/bronx-river-map">here.</a></div>
+            <div>Our source code is available <a href="https://github.com/777snow777/bronx-river-map">here</a>.</div>
         </div>
     )
 
