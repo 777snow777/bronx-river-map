@@ -42,7 +42,7 @@ export default function PlantProfile({map, selectedPlant, prevState, setRightPan
                 <div><span style={{color: classColors[selectedPlant.Classification], textDecoration: "underline", fontWeight: 800}}>{selectedPlant.Classification}</span> in New York City</div>
             </div>
             <div className="profile-info">
-                <span style={{textDecoration: "underline", fontWeight: 800}}>Wetland Indication Status</span>: <br/>{selectedPlant.Wetland_indicator_status}
+                <span style={{textDecoration: "underline", fontWeight: 800}}>Wetland Indicator Status</span>: <br/>{selectedPlant.Wetland_indicator_status}
             </div>
             {(selectedPlant.Origins != "") &&
                 <div className="profile-field">
